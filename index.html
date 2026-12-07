@@ -45,9 +45,17 @@ nav.min{height:56px}nav.min span{display:none}
 .cap::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(125deg,rgba(255,255,255,.75),rgba(110,170,255,.4) 28%,rgba(255,255,255,0) 50%,rgba(255,150,110,.4) 78%,rgba(255,255,255,.65));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.85}
 nav button{flex:1;position:relative;z-index:1;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;padding:0;border-radius:30px}
 nav button.on{color:var(--ac)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#msg{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;z-index:9;pointer-events:none}
+#msg{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;z-index:30;pointer-events:none}
 #msg span{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:.5px solid var(--glassln);color:var(--tx);padding:10px 18px;border-radius:22px;display:inline-block}#msg span.e{background:var(--dn);color:#fff}
 #chart{width:100%;height:270px;touch-action:none;cursor:grab;background:var(--card);border-radius:16px}
+#snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.shc{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--card);border-radius:26px 26px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 22px)}
+textarea{font:inherit;font-size:16px;width:100%;padding:11px;border-radius:12px;border:0;background:var(--in);color:var(--tx);margin:4px 0 10px;resize:none;-webkit-user-select:text;user-select:text}
+#al{position:fixed;left:12px;right:12px;max-width:536px;margin:0 auto;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:25;display:none;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:.5px solid var(--glassln);border-radius:22px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.alr{padding:3px 0;font-weight:600}
+.nt{margin-top:8px;padding:8px 10px;background:var(--in);border-radius:10px;font-size:13px;word-break:break-word}
+sup{font-size:11px;font-weight:700}
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav><div id="msg"></div>
 <script>
@@ -58,14 +66,31 @@ const C=[['BTC','Bitcoin',0,'#f7931a',2,5],['ETH','Ethereum',0,'#627eea',2,4],['
 const cc=s=>C.find(x=>x[0]==s);
 const FEE=0.001,EPS=1e-9,r8=x=>Math.round(x*1e8)/1e8,rnd=Math.random;
 let P={},FRESH=false;
-const newS=()=>({v:2,cash:100,hold:{},cost:{},orders:[],hist:[],refills:0,seq:1,rate:null,rateT:0,fav:[]});
+function newStats(){return{n:0,w:0,l:0,sum:0,cum:0,peak:0,mdd:0,best:null,worst:null}}
+function addStat(st,pnl,coin,t){st.n++;if(pnl>0)st.w++;else if(pnl<0)st.l++;st.sum+=pnl;st.cum+=pnl;if(st.cum>st.peak)st.peak=st.cum;st.mdd=Math.max(st.mdd,st.peak-st.cum);
+if(!st.best||pnl>st.best.pnl)st.best={pnl,coin,t};if(!st.worst||pnl<st.worst.pnl)st.worst={pnl,coin,t}}
+function rebuildStats(hist){const st=newStats();hist.slice().reverse().forEach(h=>{if(h.pnl!==undefined)addStat(st,h.pnl,h.coin,h.t)});return st}
+function addAlert(coin,price){const x=P[coin];if(!cc(coin))return{e:'Выберите монету'};if(!(price>0)||!isFinite(price))return{e:'Введите цену'};if(!x||!(x.p>0))return{e:'Нет текущей цены'};
+if(price==x.p)return{e:'Цена совпадает с текущей'};if(S.alerts.filter(a=>!a.done).length>=20)return{e:'Не больше 20 активных уведомлений'};
+S.alerts.push({id:S.aseq++,coin,price,dir:price>x.p?'u':'d',t:Date.now(),done:0,hp:0});save();return{m:'Уведомление создано'}}
+function checkAlerts(){const hit=[];if(!FRESH)return hit;S.alerts.forEach(a=>{const p=P[a.coin]&&P[a.coin].p;if(!a.done&&p>0&&(a.dir=='u'?p>=a.price:p<=a.price)){a.done=Date.now();a.hp=p;hit.push(a)}});
+if(hit.length){const dn=S.alerts.filter(a=>a.done).sort((x,y)=>y.done-x.done).slice(30);S.alerts=S.alerts.filter(a=>!dn.includes(a));save()}return hit}
+function delAlert(id){S.alerts=S.alerts.filter(a=>a.id!=id);save()}
+function clearDone(){S.alerts=S.alerts.filter(a=>!a.done);save()}
+function setNote(id,r,e,o){const h=S.hist.find(x=>x.id==id);if(!h)return false;r=String(r||'').trim().slice(0,500);e=String(e||'').trim().slice(0,500);o=String(o||'').trim().slice(0,500);if(r||e||o)h.note={r,e,o};else delete h.note;save();return true}
+const newS=()=>({v:2,cash:100,hold:{},cost:{},orders:[],hist:[],refills:0,seq:1,rate:null,rateT:0,fav:[],stats:newStats(),alerts:[],aseq:1,hseq:1,snow:true});
 let S=newS();
 function clean(j){const ok=c=>!!cc(c),nm=x=>isFinite(x)?+x:0,s=newS();
 s.cash=Math.max(0,nm(j.cash));s.refills=Math.max(0,Math.floor(nm(j.refills)));s.seq=Math.max(1,Math.floor(nm(j.seq))||1);s.rate=j.rateT&&j.rate>0?+j.rate:null;s.rateT=s.rate?nm(j.rateT):0;
 Object.keys(j.hold||{}).forEach(k=>{if(ok(k)&&j.hold[k]>0){s.hold[k]=+j.hold[k];s.cost[k]=Math.max(0,nm(j.cost&&j.cost[k]))}});
 s.orders=(j.orders||[]).filter(o=>o&&ok(o.coin)&&(o.side=='b'||o.side=='s')&&(o.type=='limit'||o.type=='stop')&&o.qty>0&&o.price>0).map(o=>({id:nm(o.id),t:nm(o.t),coin:o.coin,side:o.side,type:o.type,qty:+o.qty,price:+o.price,stop:nm(o.stop),trig:!!o.trig}));
 let u=0;const lc={};s.orders=s.orders.filter(o=>{if(o.side=='b'){if(u+o.qty*o.price>s.cash+1e-9)return false;u+=o.qty*o.price;return true}lc[o.coin]=(lc[o.coin]||0)+o.qty;if(lc[o.coin]>(s.hold[o.coin]||0)+1e-9){lc[o.coin]-=o.qty;return false}return true});
-s.hist=(j.hist||[]).filter(x=>x&&ok(x.coin)&&(x.side=='b'||x.side=='s')&&['market','limit','stop'].includes(x.type)).slice(0,300).map(x=>({t:nm(x.t),coin:x.coin,side:x.side,type:x.type,price:nm(x.price),qty:nm(x.qty),tot:nm(x.tot),fee:nm(x.fee),fa:x.fa=='USDT'?'USDT':x.coin,pnl:x.pnl==null?undefined:nm(x.pnl)}));
+let mx=Math.max(0,Math.floor(nm(j.hseq))-1);(j.hist||[]).forEach(x=>{if(x&&x.id>mx)mx=Math.floor(x.id)});const seen={};
+const nt=n=>{if(!n||typeof n!='object')return undefined;const f=z=>typeof z=='string'?z.slice(0,500):'',r=f(n.r),e=f(n.e),o=f(n.o);return r||e||o?{r,e,o}:undefined};
+s.hist=(j.hist||[]).filter(x=>x&&ok(x.coin)&&(x.side=='b'||x.side=='s')&&['market','limit','stop'].includes(x.type)).slice(0,300).map(x=>{let id=x.id>0?Math.floor(x.id):0;if(!id||seen[id])id=++mx;seen[id]=1;const r={id,t:nm(x.t),coin:x.coin,side:x.side,type:x.type,price:nm(x.price),qty:nm(x.qty),tot:nm(x.tot),fee:nm(x.fee),fa:x.fa=='USDT'?'USDT':x.coin,pnl:x.pnl==null?undefined:nm(x.pnl)},n=nt(x.note);if(n)r.note=n;return r});s.hseq=mx+1;
+const ps=j.stats,bw=b=>b&&ok(b.coin)&&isFinite(b.pnl)?{pnl:+b.pnl,coin:b.coin,t:nm(b.t)}:null;
+s.stats=ps&&isFinite(ps.n)&&ps.n>=0?{n:Math.floor(ps.n),w:Math.floor(nm(ps.w)),l:Math.floor(nm(ps.l)),sum:nm(ps.sum),cum:nm(ps.cum),peak:nm(ps.peak),mdd:Math.max(0,nm(ps.mdd)),best:bw(ps.best),worst:bw(ps.worst)}:rebuildStats(s.hist);
+s.alerts=(j.alerts||[]).filter(a=>a&&ok(a.coin)&&a.price>0&&(a.dir=='u'||a.dir=='d')).slice(0,60).map(a=>({id:nm(a.id),coin:a.coin,price:+a.price,dir:a.dir,t:nm(a.t),done:nm(a.done),hp:nm(a.hp)}));let am=Math.max(0,Math.floor(nm(j.aseq))-1);s.alerts.forEach(a=>{if(a.id>am)am=a.id});s.aseq=am+1;s.snow=j.snow!==false;
 s.fav=(j.fav||[]).filter(ok);return s}
 const lockU=()=>S.orders.reduce((a,o)=>o.side=='b'?a+o.qty*o.price:a,0);
 const lockC=c=>S.orders.reduce((a,o)=>o.side=='s'&&o.coin==c?a+o.qty:a,0);
@@ -73,15 +98,18 @@ const availU=()=>Math.max(0,S.cash-lockU()),availC=c=>Math.max(0,(S.hold[c]||0)-
 const eq=()=>S.cash+Object.keys(S.hold).reduce((a,c)=>a+S.hold[c]*P[c].p,0);
 function save(){try{localStorage.setItem('cx2',JSON.stringify(S))}catch(e){}}
 /* ---- виртуальные участники рынка (боты) ---- */
-const BOTS=[{off:1,sz:1,ev:2,L:8},{off:2.2,sz:3,ev:3,L:6},{off:4,sz:.4,ev:5,L:9},{off:7,sz:9,ev:8,L:4},{off:.6,sz:.6,ev:4,L:5}];
+const BOTS=[{k:1,s:0,sz:1,ev:2,L:8},{k:2.5,s:1,sz:3,ev:3,L:6},{k:4,s:2,sz:.4,ev:5,L:9},{k:8,s:3,sz:9,ev:8,L:4},{k:.6,s:.5,sz:.6,ev:4,L:5}];
 let BK={},TR={};
 const rt=(x,c)=>+x.toFixed(cc(c)[4]),tickOf=c=>Math.pow(10,-cc(c)[4]);
-const okQ=(s,p,q,mid)=>isFinite(p)&&isFinite(q)&&p>0&&q>0&&(s=='b'?p<mid:p>mid);
-function refresh(c,bi){const bot=BOTS[bi],mid=P[c].p,t=tickOf(c);if(!(mid>0))return;BK[c]=(BK[c]||[]).filter(o=>o.bot!=bi);
-for(let i=1;i<=bot.L;i++){const d=Math.max(t,mid*bot.off*1e-4*i*(1+rnd()*.6)),nt=bot.sz*(150+rnd()*rnd()*3500)*(rnd()<.06?6:1),pa=rt(mid+d,c),pb=rt(mid-d,c);
-if(okQ('a',pa,nt/pa,mid))BK[c].push({s:'a',p:pa,q:nt/pa,bot:bi,m:mid});
-if(okQ('b',pb,nt/pb,mid))BK[c].push({s:'b',p:pb,q:nt/pb,bot:bi,m:mid})}}
-function sanitize(c){const mid=P[c].p;if(!(mid>0))return;BK[c]=(BK[c]||[]).filter(o=>{if(o.m!=mid){o.p=rt(o.p+mid-o.m,c);o.m=mid}return o.q>1e-12&&okQ(o.s,o.p,o.q,mid)});
+/* лучшие цены покупки/продажи: реальные с биржи, а если их нет — почти впритык к последней цене */
+function quote(c){const x=P[c],t=tickOf(c);let b=x.bid,a=x.ask;
+if(!(b>0&&a>b&&a/b-1<.01&&x.p>0&&b<=x.p*1.01&&a>=x.p*.99)){const hs=Math.max(t,x.p*1e-5);b=rt(x.p-hs,c);a=rt(x.p+hs,c);if(!(a>b))a=rt(b+t,c)}return{b,a,m:(a+b)/2}}
+const okQ=(s,p,q,Q)=>isFinite(p)&&isFinite(q)&&p>0&&q>0&&(s=='b'?p<=Q.b+1e-12:p>=Q.a-1e-12);
+function refresh(c,bi){const bot=BOTS[bi];if(!(P[c].p>0))return;const t=tickOf(c),Q=quote(c),u=Math.max(t,Q.m*1e-5);BK[c]=(BK[c]||[]).filter(o=>o.bot!=bi);
+for(let i=1;i<=bot.L;i++){const d=(i-1+bot.s)*u*bot.k*(1+rnd()*.6),nt=bot.sz*(150+rnd()*rnd()*3500)*(rnd()<.06?6:1),pa=rt(Q.a+d,c),pb=rt(Q.b-d,c);
+if(okQ('a',pa,nt/pa,Q))BK[c].push({s:'a',p:pa,q:nt/pa,bot:bi,m:Q.m});
+if(okQ('b',pb,nt/pb,Q))BK[c].push({s:'b',p:pb,q:nt/pb,bot:bi,m:Q.m})}}
+function sanitize(c){if(!(P[c].p>0))return;const Q=quote(c);BK[c]=(BK[c]||[]).filter(o=>{if(o.m!=Q.m){o.p=rt(o.p+Q.m-o.m,c);o.m=Q.m}return o.q>1e-12&&okQ(o.s,o.p,o.q,Q)});
 if(!BK[c].length)BOTS.forEach((b,i)=>refresh(c,i));else if(BK[c].filter(o=>o.s=='a').length<4||BK[c].filter(o=>o.s=='b').length<4){refresh(c,0);refresh(c,2)}}
 function book(c){const mk=s=>{const m=new Map();(BK[c]||[]).filter(o=>o.s==s&&o.q>1e-12).forEach(o=>{const l=m.get(o.p)||{p:o.p,q:0,os:[]};l.q+=o.q;l.os.push(o);m.set(o.p,l)});return[...m.values()].sort((x,y)=>s=='a'?x.p-y.p:y.p-x.p)};
 const a=mk('a'),b=mk('b');while(a.length&&b.length&&b[0].p>=a[0].p){a.shift();b.shift()}return{a,b}}
@@ -99,7 +127,7 @@ function fill(o,tot,type){const c=o.coin,qty=o.qty,price=tot/qty;let pnl,fee,fa;
 if(o.side=='b'){S.cash-=tot;S.hold[c]=r8((S.hold[c]||0)+qty*(1-FEE));S.cost[c]=(S.cost[c]||0)+tot;fee=qty*FEE;fa=c}
 else{const h=S.hold[c],cs=S.cost[c]*qty/h;fee=tot*FEE;S.hold[c]=r8(h-qty);S.cost[c]=Math.max(0,S.cost[c]-cs);S.cash+=tot-fee;pnl=tot-fee-cs;fa='USDT'}
 if((S.hold[c]||0)<1e-9){S.hold[c]=0;S.cost[c]=0}if(Math.abs(S.cash)<1e-9)S.cash=0;
-S.hist.unshift({t:Date.now(),coin:c,side:o.side,type,price,qty,tot,fee,fa,pnl});if(S.hist.length>300)S.hist.pop()}
+const ts=Date.now();S.hist.unshift({id:S.hseq++,t:ts,coin:c,side:o.side,type,price,qty,tot,fee,fa,pnl});if(pnl!==undefined)addStat(S.stats,pnl,c,ts);if(S.hist.length>300)S.hist.pop()}
 function place(x){if(!FRESH)return{e:'Нет актуальных цен: торговля приостановлена'};const m=P[x.coin].p,qty=r8(x.qty);
 if(!(qty>0))return{e:'Введите количество'};
 if(x.type=='market'){const w=walk(x.coin,x.side,qty,0);if(!w)return{e:'Недостаточно ликвидности в стакане'};
@@ -144,13 +172,13 @@ async function bj(path){for(let k=0;k<BN.length;k++){const i=(bnb+k)%BN.length,d
 function rs(a,ms){const o=[];a.forEach(x=>{const t=Math.floor(x.t/ms)*ms,l=o[o.length-1];if(l&&l.t==t){l.h=Math.max(l.h,x.h);l.l=Math.min(l.l,x.l);l.c=x.c;l.v+=x.v}else o.push({t,o:x.o,h:x.h,l:x.l,c:x.c,v:x.v})});return o}
 const PV=[
 {n:'Binance',poll:1,
-async t(){const d=await bj('/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(C.map(c=>c[0]+'USDT'))));if(!Array.isArray(d))return null;const px={};d.forEach(x=>px[x.symbol.slice(0,-4)]={p:+x.lastPrice,ch:+x.priceChangePercent,hi:+x.highPrice,lo:+x.lowPrice,vb:+x.volume,vq:+x.quoteVolume});return px},
+async t(){const sy=encodeURIComponent(JSON.stringify(C.map(c=>c[0]+'USDT'))),[d,bk]=await Promise.all([bj('/api/v3/ticker/24hr?symbols='+sy),bj('/api/v3/ticker/bookTicker?symbols='+sy)]);if(!Array.isArray(d))return null;const px={};d.forEach(x=>px[x.symbol.slice(0,-4)]={p:+x.lastPrice,ch:+x.priceChangePercent,hi:+x.highPrice,lo:+x.lowPrice,vb:+x.volume,vq:+x.quoteVolume});if(Array.isArray(bk))bk.forEach(x=>{const o=px[x.symbol.slice(0,-4)];if(o){o.bid=+x.bidPrice;o.ask=+x.askPrice}});return px},
 async k(s,i){const d=await bj('/api/v3/klines?symbol='+s+'USDT&interval='+IV[i][0]+'&limit=300');return Array.isArray(d)?d.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})):null}},
 {n:'OKX',poll:2,
-async t(){const r=await Promise.all(C.map(c=>J('https://www.okx.com/api/v5/market/ticker?instId='+c[0]+'-USDT')));const px={};r.forEach((d,i)=>{const x=d&&d.data&&d.data[0];if(x)px[C[i][0]]={p:+x.last,ch:(x.last/x.open24h-1)*100,hi:+x.high24h,lo:+x.low24h,vb:+x.vol24h,vq:+x.volCcy24h}});return px},
+async t(){const r=await Promise.all(C.map(c=>J('https://www.okx.com/api/v5/market/ticker?instId='+c[0]+'-USDT')));const px={};r.forEach((d,i)=>{const x=d&&d.data&&d.data[0];if(x)px[C[i][0]]={p:+x.last,ch:(x.last/x.open24h-1)*100,hi:+x.high24h,lo:+x.low24h,vb:+x.vol24h,vq:+x.volCcy24h,bid:+x.bidPx,ask:+x.askPx}});return px},
 async k(s,i){const b={'1м':'1m','15м':'15m','1ч':'1H','4ч':'4H','1Д':'1Dutc'}[i],d=await J('https://www.okx.com/api/v5/market/candles?instId='+s+'-USDT&bar='+b+'&limit=300');return d&&Array.isArray(d.data)?d.data.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})):null}},
 {n:'Bybit',poll:2,
-async t(){const r=await Promise.all(C.map(c=>J('https://api.bybit.com/v5/market/tickers?category=spot&symbol='+c[0]+'USDT')));const px={};r.forEach((d,i)=>{const x=d&&d.result&&d.result.list&&d.result.list[0];if(x)px[C[i][0]]={p:+x.lastPrice,ch:x.price24hPcnt*100,hi:+x.highPrice24h,lo:+x.lowPrice24h,vb:+x.volume24h,vq:+x.turnover24h}});return px},
+async t(){const r=await Promise.all(C.map(c=>J('https://api.bybit.com/v5/market/tickers?category=spot&symbol='+c[0]+'USDT')));const px={};r.forEach((d,i)=>{const x=d&&d.result&&d.result.list&&d.result.list[0];if(x)px[C[i][0]]={p:+x.lastPrice,ch:x.price24hPcnt*100,hi:+x.highPrice24h,lo:+x.lowPrice24h,vb:+x.volume24h,vq:+x.turnover24h,bid:+x.bid1Price,ask:+x.ask1Price}});return px},
 async k(s,i){const b={'1м':'1','15м':'15','1ч':'60','4ч':'240','1Д':'D'}[i],d=await J('https://api.bybit.com/v5/market/kline?category=spot&symbol='+s+'USDT&interval='+b+'&limit=300');return d&&d.result&&Array.isArray(d.result.list)?d.result.list.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})):null}},
 /* CoinGecko отдаёт свечи только по 30 минут (1–2 дня) и по 4 часа (3–30 дней): остальные периоды недоступны, 1ч и 1Д собираем из них */
 {n:'CoinGecko',poll:4,ivs:['1ч','4ч','1Д'],
@@ -162,7 +190,7 @@ function sane(px){return !!px&&C.every(c=>{const x=px[c[0]],o=P[c[0]];if(!x||!is
 const cool=[],bo=[];
 const free=i=>!(cool[i]>Date.now());
 function fail(i){bo[i]=Math.min((bo[i]||10000)*2,300000);cool[i]=Date.now()+bo[i]}
-function apply(px,i){const was=src;C.forEach(c=>{const x=px[c[0]];Object.assign(P[c[0]],{p:x.p,ch:fin(x.ch),hi:x.hi>0?x.hi:x.p,lo:x.lo>0?x.lo:x.p,vb:fin(x.vb),vq:fin(x.vq)})});
+function apply(px,i){const was=src;C.forEach(c=>{const x=px[c[0]];Object.assign(P[c[0]],{p:x.p,ch:fin(x.ch),hi:x.hi>0?x.hi:x.p,lo:x.lo>0?x.lo:x.p,vb:fin(x.vb),vq:fin(x.vq),bid:x.bid>0?x.bid:0,ask:x.ask>0?x.ask:0})});
 pvi=i;src=PV[i].n;lastOk=Date.now();ready=true;cool[i]=0;bo[i]=0;if(was&&was!=src){msg('Источник цен: '+was+' → '+src);sw=true}}
 async function pull(all){
 if(all){const rs2=await Promise.all(PV.map(p=>p.t().catch(()=>null)));const i=rs2.findIndex(sane);if(i>=0){apply(rs2[i],i);return true}return false}
@@ -214,7 +242,7 @@ const up=e=>{const was=Object.keys(pts).length;if(!pts[e.pointerId])return;delet
 if(was==1&&moved<6&&ks().length>1){const V=view(),i=V.s+Math.floor((e.clientX-el.getBoundingClientRect().left)/((el.clientWidth-52)/V.n));cur=cur===i?null:i;redraw()}};
 el.onpointerup=up;el.onpointercancel=up;el.onwheel=e=>{e.preventDefault();zoomAt(e.clientX-el.getBoundingClientRect().left,e.deltaY>0?1.1:.9);redraw()}}
 function msg(t,e){const s=document.createElement('span');if(e)s.className='e';s.textContent=t;const m=$('msg');m.textContent='';m.appendChild(s);clearTimeout(msg.t);msg.t=setTimeout(()=>{m.textContent=''},2600)}
-const curP=()=>ot=='market'?P[sel].p:g('pr');
+const curP=()=>{if(ot!='market')return g('pr');const B=book(sel),l=side=='b'?B.a[0]:B.b[0];return l?l.p:P[sel].p};
 function onP(){if(g('am')>0)$('to').value=fix(g('am')*curP(),2)}
 function onA(){$('to').value=g('am')>0?fix(g('am')*curP(),2):''}
 function onT(){const p=curP();$('am').value=p>0&&g('to')>0?fix(flq(g('to')/p),cc(sel)[5]):''}
@@ -227,7 +255,7 @@ function dep(){msg(deposit()?'Баланс пополнен на 50 USDT':'По�
 function pick(s){sel=s;v='t';off=0;cur=null;draw();loadK()}
 function setIv(i){iv=i;off=0;vis=70;draw();loadK()}
 function go(x){v=x;draw()}
-function resetAll(){if(!window._r){window._r=1;msg('Нажми ещё раз для сброса аккаунта');setTimeout(()=>window._r=0,3000)}else{S=Object.assign(newS(),{rate:S.rate,rateT:S.rateT});save();window._r=0;msg('Аккаунт сброшен');draw()}}
+function resetAll(){if(!window._r){window._r=1;msg('Нажми ещё раз для сброса аккаунта');setTimeout(()=>window._r=0,3000)}else{S=Object.assign(newS(),{rate:S.rate,rateT:S.rateT,snow:S.snow});save();window._r=0;msg('Аккаунт сброшен');draw()}}
 function mkList(){const L=C.filter(c=>(flt=='all'||flt=='vol'||(flt=='fav'?S.fav.includes(c[0]):flt=='up'?P[c[0]].ch>=0:P[c[0]].ch<0))&&(c[0]+c[1]).toLowerCase().includes(q.toLowerCase()));if(flt=='vol')L.sort((a,b)=>P[b[0]].vq-P[a[0]].vq);
 return L.map(c=>{const x=P[c[0]];return '<div class="li row" onclick="pick(\''+c[0]+'\')"><div class="ic" style="background:'+c[3]+'">'+c[0][0]+'</div><div style="flex:1"><b style="font-size:16px">'+c[0]+'</b><span class="mut">/USDT</span><div class="s">Объём '+fv(x.vq)+'</div></div><div style="text-align:right;flex:1"><b style="font-size:15px">'+pfs(x.p,c[0])+'</b><div class="s">≈ '+rub(x.p)+'</div></div><span class="pill '+cl(x.ch)+'">'+pc(x.ch)+'</span></div>'}).join('')||'<div class="mut li">Ничего не найдено</div>'}
 function obHtml(){const x=P[sel],d=cc(sel)[4],qd=Math.min(cc(sel)[5]+2,5),t2=t=>{const e=new Date(t);return p2(e.getHours())+':'+p2(e.getMinutes())+':'+p2(e.getSeconds())};
@@ -240,8 +268,8 @@ function zoomAt(cx,f){if(ks().length<2)return;const V=view(),pw=$('chart').clien
 function fillPr(p){if($('pr')){$('pr').value=fix(p,cc(sel)[4]);onP()}}
 function ordersHtml(){const L=S.orders.filter(o=>!onlyP||o.coin==sel).slice().reverse();
 return L.map(o=>'<div class="oc"><div class="row"><div><b>'+o.coin+'/USDT</b> <span class="tag '+(o.side=='b'?'up':'dn')+'">'+TN[o.type]+' · '+(o.side=='b'?'Покупка':'Продажа')+'</span><div class="s">'+new Date(o.t).toLocaleString('ru-RU')+(o.type=='stop'?(o.trig?' · стоп сработал':' · ожидает стоп'):'')+'</div></div><button onclick="cnl('+o.id+')">Отменить</button></div><div class="g3 s"><div>Цена<br><span class="tx">'+pfs(o.price,o.coin)+'</span></div><div>Кол-во<br><span class="tx">'+nf(o.qty,cc(o.coin)[5])+'</span></div><div>'+(o.type=='stop'?'Стоп<br><span class="tx">'+pfs(o.stop,o.coin):'Сумма<br><span class="tx">'+nf(o.qty*o.price))+'</span></div></div></div>').join('')||'<div class="s li">Нет открытых ордеров</div>'}
-function histHtml(){const L=S.hist.filter(h=>!onlyP||h.coin==sel).slice(0,30);
-return L.map(h=>'<div class="oc"><div class="row"><div><b>'+h.coin+'/USDT</b> <span class="tag '+(h.side=='b'?'up':'dn')+'">'+TN[h.type]+' · '+(h.side=='b'?'Покупка':'Продажа')+'</span><div class="s">'+new Date(h.t).toLocaleString('ru-RU')+'</div></div><span class="s">Исполнен</span></div><div class="g3 s"><div>Цена<br><span class="tx">'+pfs(h.price,h.coin)+'</span></div><div>Кол-во<br><span class="tx">'+nf(h.qty,cc(h.coin)[5])+'</span></div><div>Сумма<br><span class="tx">'+nf(h.tot)+'</span></div></div><div class="s" style="margin-top:4px">Комиссия: '+(h.fa=='USDT'?nf(h.fee,4):nf(h.fee,8))+' '+h.fa+(h.pnl!==undefined?' · PnL: <span class="'+cl(h.pnl)+'">'+(h.pnl>=0?'+':'')+nf(h.pnl)+' USDT</span>':'')+'</div></div>').join('')||'<div class="s li">История пуста</div>'}
+function histHtml(all){const L=S.hist.filter(h=>all||!onlyP||h.coin==sel).slice(0,30);
+return L.map(h=>'<div class="oc"><div class="row"><div><b>'+h.coin+'/USDT</b> <span class="tag '+(h.side=='b'?'up':'dn')+'">'+TN[h.type]+' · '+(h.side=='b'?'Покупка':'Продажа')+'</span><div class="s">'+new Date(h.t).toLocaleString('ru-RU')+'</div></div><button style="padding:6px 11px;font-size:12px" onclick="openNote('+h.id+')">'+(h.note?'Заметка ✎':'+ Заметка')+'</button></div><div class="g3 s"><div>Цена<br><span class="tx">'+pfs(h.price,h.coin)+'</span></div><div>Кол-во<br><span class="tx">'+nf(h.qty,cc(h.coin)[5])+'</span></div><div>Сумма<br><span class="tx">'+nf(h.tot)+'</span></div></div><div class="s" style="margin-top:4px">Комиссия: '+(h.fa=='USDT'?nf(h.fee,4):nf(h.fee,8))+' '+h.fa+(h.pnl!==undefined?' · PnL: <span class="'+cl(h.pnl)+'">'+(h.pnl>=0?'+':'')+nf(h.pnl)+' USDT</span>':'')+'</div>'+noteHtml(h)+'</div>').join('')||'<div class="s li">История пуста</div>'}
 const availTxt=()=>side=='b'?nf(availU())+' USDT':nf(availC(sel),cc(sel)[5])+' '+sel;
 function upd(){if(!ready)return;if($('bn'))$('bn').innerHTML=banner();if(v=='m')$('lst').innerHTML=mkList();else if(v=='t'){const x=P[sel],d=cc(sel)[4];$('px').textContent=nf(x.p,d);$('px').className='big '+cl(x.ch);$('pr2').textContent='≈ '+rub(x.p)+'';$('chg').textContent=pc(x.ch);$('chg').className=cl(x.ch);$('hi').textContent=nf(x.hi,d);$('lo').textContent=nf(x.lo,d);$('vb').textContent=fv(x.vb||0);$('vq').textContent=fv(x.vq);redraw();$('ob').innerHTML=obHtml();$('av').textContent=availTxt();$('ol').innerHTML=tab=='o'?ordersHtml():histHtml();$('oc').textContent='Ордера ('+S.orders.filter(o=>!onlyP||o.coin==sel).length+')'}else if(v=='w')draw()}
 async function tick(){if(busy)return;busy=1;try{n++;
@@ -252,11 +280,54 @@ if(ready){if(!av(iv)){iv='1ч';off=0;vis=70;sw=true}
 botTick(n);tickK();
 if(FRESH&&(n%(PV[pvi].poll>1?20:6)==0||(ks().length<2&&n%4==0)))loadK(true);
 const f=match();if(f.length){msg('Исполнен ордер: '+f.map(o=>o.coin+' '+(o.side=='b'?'покупка':'продажа')).join(', '));if(v!='t')draw()}
-if(was&&!stale)msg('Связь восстановлена');if(FRESH&&n%4==0)cacheP()}
+const al=checkAlerts();if(al.length){notifyAl(al);if(alOpen)alSheet()}if(was&&!stale)msg('Связь восстановлена');if(FRESH&&n%4==0)cacheP()}
 if(ready&&!shown){shown=true;draw();loadK()}else if(!ready&&n==3)draw();
 if(sw){sw=false;if(v=='t')draw();loadK(true)}
 upd()}catch(e){}busy=0}
 const TIPS=[['Свечи','Каждая свеча — период времени. Тело: цена открытия и закрытия, линии: максимум и минимум. Зелёная — цена выросла, красная — упала. Столбики внизу — объём торгов.'],['MA (скользящая средняя)','Линии на графике: средняя цена за последние 7, 25 и 99 свечей. Помогают увидеть тренд.'],['Рыночный ордер','Сделка сразу по текущей цене.'],['Лимитный ордер','Купить не дороже или продать не дешевле заданной цены. Сумма резервируется, пока ордер не исполнен или не отменён.'],['Стоп-лимит','Две цены: стоп (когда сработать) и лимит (по какой цене выставить ордер). Продажа: срабатывает при падении до стопа. Покупка: при росте до стопа.'],['Комиссия','0,1% с каждой сделки: при покупке удерживается в монете, при продаже в USDT.'],['Средняя цена','Сколько в среднем ты заплатил за одну монету, с учётом комиссии.'],['PnL','Прибыль или убыток: текущая стоимость минус вложенное.'],['Стакан','Заявки других трейдеров: красные на продажу, зелёные на покупку.'],['FOMO','Страх упустить рост: покупка на пике из-за ажиотажа. Частая ошибка новичков.']];
+let nId=0,alCoin='BTC',alOpen=false;
+const BELL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
+function shOpen(html){let s=$('sh');if(!s){s=document.createElement('div');s.id='sh';s.className='sh';s.onclick=e=>{if(e.target==s)shClose()};document.body.appendChild(s)}s.innerHTML='<div class="shc">'+html+'</div>';s.style.display='flex'}
+function shClose(){const s=$('sh');if(s)s.style.display='none';alOpen=false}
+function lists(){if(v=='w')draw();else if(v=='t'&&tab=='h'&&$('ol'))$('ol').innerHTML=histHtml()}
+function noteHtml(h){const n=h.note;if(!n)return '';const row=(t,x)=>x?'<div><span class="mut">'+t+':</span> '+esc(x.length>160?x.slice(0,160)+'…':x)+'</div>':'';return '<div class="nt">'+row('Причина',n.r)+row('Ожидания',n.e)+row('Результат',n.o)+'</div>'}
+function openNote(id){const h=S.hist.find(x=>x.id==id);if(!h)return;nId=id;alOpen=false;const n=h.note||{};
+shOpen('<div class="row"><b style="font-size:18px">Заметка к сделке</b><button onclick="shClose()">Закрыть</button></div><div class="s" style="margin:4px 0 10px">'+h.coin+'/USDT · '+(h.side=='b'?'Покупка':'Продажа')+' · '+new Date(h.t).toLocaleString('ru-RU')+'</div><div class="s">Причина входа</div><textarea id="n1" maxlength="500" rows="3"></textarea><div class="s">Ожидания</div><textarea id="n2" maxlength="500" rows="3"></textarea><div class="s">Результат</div><textarea id="n3" maxlength="500" rows="3"></textarea><button class="ac" onclick="saveNote()">Сохранить</button>'+(h.note?'<button style="width:100%;margin-top:8px;color:var(--dn)" onclick="delNote()">Удалить заметку</button>':''));
+$('n1').value=n.r||'';$('n2').value=n.e||'';$('n3').value=n.o||''}
+function saveNote(){if(setNote(nId,$('n1').value,$('n2').value,$('n3').value)){shClose();msg('Заметка сохранена');lists()}}
+function delNote(){if(setNote(nId,'','','')){shClose();msg('Заметка удалена');lists()}}
+function openAl(c){alCoin=c||sel;alSheet()}
+function alSheet(){alOpen=true;const x=P[alCoin],act=S.alerts.filter(a=>!a.done),dn=S.alerts.filter(a=>a.done).sort((a,b)=>b.done-a.done).slice(0,10);
+shOpen('<div class="row"><b style="font-size:18px">Ценовые уведомления</b><button onclick="shClose()">Закрыть</button></div><select onchange="alCoin=this.value;alSheet()">'+C.map(k=>'<option value="'+k[0]+'"'+(k[0]==alCoin?' selected':'')+'>'+k[0]+'/USDT</option>').join('')+'</select><div class="s">Сейчас: <span class="tx">'+pfs(x.p,alCoin)+'</span> USDT</div>'+
+'<div class="fl"><input id="alp" type="number" inputmode="decimal" placeholder="Целевая цена"><span>USDT</span></div><button class="ac" onclick="addAl()">Добавить уведомление</button>'+
+'<div style="margin-top:16px"><b>Активные ('+act.length+')</b></div>'+(act.map(a=>{const p=P[a.coin].p;return '<div class="li row"><div><b>'+a.coin+'</b> <span class="tag">'+(a.dir=='u'?'≥ ':'≤ ')+pfs(a.price,a.coin)+'</span><div class="s">Сейчас '+pfs(p,a.coin)+' · до цели '+pc((a.price/p-1)*100)+'</div></div><button onclick="delAl('+a.id+')">Удалить</button></div>'}).join('')||'<div class="s li">Нет активных уведомлений</div>')+
+(dn.length?'<div class="row" style="margin-top:16px"><b>Сработавшие</b><button onclick="clrAl()">Очистить</button></div>'+dn.map(a=>'<div class="li"><b>'+a.coin+'</b> <span class="tag">'+(a.dir=='u'?'≥ ':'≤ ')+pfs(a.price,a.coin)+'</span><div class="s">Сработало '+new Date(a.done).toLocaleString('ru-RU')+' при '+pfs(a.hp,a.coin)+'</div></div>').join(''):''))}
+function addAl(){const r=addAlert(alCoin,parseFloat($('alp').value));msg(r.e||r.m,!!r.e);if(!r.e){alSheet();if(v=='t')draw()}}
+function delAl(id){delAlert(id);alSheet();if(v=='t')draw()}
+function clrAl(){clearDone();alSheet()}
+function notifyAl(hits){let el=$('al');if(!el){el=document.createElement('div');el.id='al';document.body.appendChild(el)}el.textContent='';
+const t=document.createElement('div');t.className='s';t.textContent='Ценовое уведомление';el.appendChild(t);
+hits.forEach(a=>{const d=document.createElement('div');d.className='alr';d.textContent=a.coin+': цена '+(a.dir=='u'?'поднялась до ':'опустилась до ')+pfs(a.price,a.coin)+' USDT';el.appendChild(d)});
+el.style.display='block';el.onclick=()=>{el.style.display='none'};clearTimeout(notifyAl.t);notifyAl.t=setTimeout(()=>{el.style.display='none'},12000);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}if(v=='t')draw()}
+function statsHtml(){const t=S.stats,inv=100+S.refills*50,wr=t.w+t.l>0?t.w/(t.w+t.l)*100:0;let h='<div style="margin-top:16px"><b>Статистика торговли</b></div><div class="card" style="margin-top:8px">';
+if(!t.n)return h+'<div class="s">Появится после первой закрытой сделки (продажи).</div></div>';
+const when=b=>b?'<b class="'+cl(b.pnl)+'">'+(b.pnl>=0?'+':'')+nf(b.pnl)+' USDT</b> <span class="s">'+b.coin+' · '+new Date(b.t).toLocaleDateString('ru-RU')+'</span>':'—';
+return h+'<div class="row"><div><div class="s">Винрейт</div><div class="big">'+nf(wr,1)+'%</div></div><div style="text-align:right"><div class="s">Закрытых сделок</div><div style="font-size:22px;font-weight:700">'+t.n+'</div></div></div>'+
+'<div class="li row" style="margin-top:8px"><span class="mut">Прибыльных / убыточных</span><b><span class="up">'+t.w+'</span> / <span class="dn">'+t.l+'</span></b></div>'+
+'<div class="li row"><span class="mut">Общая прибыль</span><b class="'+cl(t.sum)+'">'+(t.sum>=0?'+':'')+nf(t.sum)+' USDT</b></div>'+
+'<div class="li row"><span class="mut">Макс. просадка</span><b class="'+(t.mdd>0?'dn':'')+'">'+(t.mdd>0?'−':'')+nf(t.mdd)+' USDT ('+nf(t.mdd/(inv+t.peak)*100)+'%)</b></div>'+
+'<div class="li row"><span class="mut">Лучшая сделка</span><span style="text-align:right">'+when(t.best)+'</span></div>'+
+'<div class="li row" style="border:0"><span class="mut">Худшая сделка</span><span style="text-align:right">'+when(t.worst)+'</span></div><div class="s" style="margin-top:6px">Считаются закрытые сделки (продажи). Просадка — по накопленной прибыли.</div></div>'}
+function journalHtml(){return '<div style="margin-top:16px"><b>Журнал сделок</b></div><div class="s" style="margin:4px 0 4px">Нажми «Заметка», чтобы записать причину входа, ожидания и результат.</div><div>'+histHtml(true)+'</div>'}
+function snowTog(){S.snow=!S.snow;save();draw()}
+function snowInit(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=document.createElement('canvas');cv.id='snow';document.body.appendChild(cv);const g=cv.getContext('2d');let W=0,H=0,F=[],last=performance.now(),lt=0,light=false;
+const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:-8,r:1+Math.random()*2.2,v:14+Math.random()*26,a:Math.random()*6.28,s:.25+Math.random()*.6,d:6+Math.random()*14,o:.25+Math.random()*.4});
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);const N=Math.max(24,Math.min(55,Math.round(W*H/20000)));while(F.length<N)F.push(mk(true));F.length=N}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;if(!S.snow){cv.style.display='none';return}cv.style.display='';
+if(t-lt>1500){lt=t;const th=document.documentElement.dataset.theme;light=th=='light'||(th!='dark'&&matchMedia('(prefers-color-scheme: light)').matches)}
+g.clearRect(0,0,W,H);g.fillStyle=light?'rgb(110,135,170)':'rgb(255,255,255)';
+F.forEach(f=>{f.y+=f.v*dt;f.a+=f.s*dt;if(f.y>H+8)Object.assign(f,mk(false));g.globalAlpha=light?f.o*.9:f.o;g.beginPath();g.arc(f.x+Math.sin(f.a)*f.d,f.y,f.r,0,6.283);g.fill()})}
+size();addEventListener('resize',size);requestAnimationFrame(frame)}
 const TT={m:'Рынки',t:'Торговля',w:'Активы',l:'Учёба'};
 const NV=[['m','Рынки','<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],['t','Торговля','<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>'],['w','Активы','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/>'],['l','Учёба','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/>']];
 function navInit(){$('nav').innerHTML='<div class="cap" id="cap"></div>'+NV.map(t=>'<button data-k="'+t[0]+'" onclick="go(\''+t[0]+'\')"><svg viewBox="0 0 24 24">'+t[2]+'</svg><span>'+t[1]+'</span></button>').join('');
@@ -266,7 +337,7 @@ function draw(){let h='<div class="top"><h1>'+(ready?TT[v]:'CryptoX')+'</h1><spa
 if(!ready){h+='<div class="card">'+(n>=3?'Не удаётся получить цены ни от Binance, OKX, Bybit, ни от CoinGecko'+(lastErr?' ('+lastErr+')':'')+'. Проверь интернет или VPN: повтор каждые 10 секунд.':'Подключаемся к рынку…')+'</div>';$('app').innerHTML=h;$('nav').style.display='none';return}
 if(v=='m'){h+='<input placeholder="Поиск монеты" value="'+esc(q)+'" maxlength="20" oninput="q=this.value;$(\'lst\').innerHTML=mkList()"><div class="tf">'+[['fav','★'],['all','Все'],['up','Рост'],['dn','Падение'],['vol','Объём']].map(t=>'<button class="'+(flt==t[0]?'on':'')+'" onclick="flt=\''+t[0]+'\';draw()">'+t[1]+'</button>').join('')+'</div><div class="row s li" style="padding:6px 0"><span style="flex:2">Пара / Объём</span><span style="flex:1;text-align:right">Цена</span><span style="min-width:76px;text-align:center">24ч</span></div><div id="lst">'+mkList()+'</div>'}
 if(v=='t'){const x=P[sel],c=cc(sel),d=c[4],sb=side=='b',od=S.orders.filter(o=>!onlyP||o.coin==sel).length;
-h+='<div class="row"><select class="pair" onchange="pick(this.value)">'+C.map(k=>'<option value="'+k[0]+'"'+(k[0]==sel?' selected':'')+'>'+k[0]+'/USDT</option>').join('')+'</select><span><span id="chg" class="'+cl(x.ch)+'">'+pc(x.ch)+'</span> <span style="font-size:22px;color:var(--ac)" onclick="fav(\''+sel+'\')">'+(S.fav.includes(sel)?'★':'☆')+'</span></span></div>'+
+h+='<div class="row"><select class="pair" onchange="pick(this.value)">'+C.map(k=>'<option value="'+k[0]+'"'+(k[0]==sel?' selected':'')+'>'+k[0]+'/USDT</option>').join('')+'</select><span><span id="chg" class="'+cl(x.ch)+'">'+pc(x.ch)+'</span> <span style="font-size:22px;color:var(--ac)" onclick="fav(\''+sel+'\')">'+(S.fav.includes(sel)?'★':'☆')+'</span> <span onclick="openAl()" style="color:var(--ac);vertical-align:-4px;margin-left:4px">'+BELL+(S.alerts.some(a=>!a.done&&a.coin==sel)?'<sup>'+S.alerts.filter(a=>!a.done&&a.coin==sel).length+'</sup>':'')+'</span></span></div>'+
 '<div class="row" style="align-items:flex-start"><div><div class="big '+cl(x.ch)+'" id="px">'+nf(x.p,d)+'</div><div class="s" id="pr2">≈ '+rub(x.p)+'</div></div><div class="s" style="text-align:right;line-height:1.6">Макс 24ч <span class="tx" id="hi">'+nf(x.hi,d)+'</span><br>Мин 24ч <span class="tx" id="lo">'+nf(x.lo,d)+'</span><br>Объём <span class="tx" id="vb">'+fv(x.vb||0)+'</span> '+sel+' · <span class="tx" id="vq">'+fv(x.vq)+'</span></div></div>'+
 '<div class="tf">'+Object.keys(IV).filter(av).map(i=>'<button class="'+(iv==i?'on':'')+'" onclick="setIv(\''+i+'\')">'+i+'</button>').join('')+'<span style="flex:1"></span><button class="'+(ct=='c'?'on':'')+'" onclick="ct=\'c\';redraw();draw()">Свечи</button><button class="'+(ct=='l'?'on':'')+'" onclick="ct=\'l\';redraw();draw()">Линия</button><button onclick="zoomAt($(\'chart\').clientWidth-52,.8);redraw()">＋</button><button onclick="zoomAt($(\'chart\').clientWidth-52,1.25);redraw()">－</button><button onclick="off=0;vis=70;cur=null;redraw()">⟲</button></div><div id="chart"></div>'+
 '<div class="cols"><div><div class="sd"><button class="b '+(sb?'on':'')+'" onclick="setSide(\'b\')">Купить</button><button class="s2 '+(!sb?'on':'')+'" onclick="setSide(\'s\')">Продать</button></div>'+
@@ -280,9 +351,9 @@ h+='<div class="row"><select class="pair" onchange="pick(this.value)">'+C.map(k=
 if(v=='w'){const e=eq(),inv=100+S.refills*50,pn=e-inv,rl=S.hist.reduce((a,x)=>a+(x.pnl||0),0),lk=lockU();
 h+='<div class="card"><div class="s">Оценочный баланс</div><div class="big">'+nf(e)+' <span style="font-size:16px">USDT</span></div><div class="s">≈ '+rub(e,0)+'</div><div class="'+cl(pn)+'" style="margin-top:6px">'+(pn>=0?'+':'')+nf(pn)+' USDT ('+pc(pn/inv*100)+')</div><div class="s" style="margin-top:4px">Реализованный PnL: <span class="'+cl(rl)+'">'+(rl>=0?'+':'')+nf(rl)+' USDT</span></div></div><button class="ac" onclick="dep()">Пополнить</button>'+
 '<div style="margin-top:14px"><b>Активы</b></div><div class="li row"><div class="ic" style="background:#26a17b">₮</div><div style="flex:1"><b>USDT</b><div class="s">В ордерах: '+nf(lk)+'</div></div><div style="text-align:right"><b>'+nf(S.cash)+'</b><div class="s">≈ '+rub(S.cash,0)+'</div></div></div>'+
-C.filter(c=>(S.hold[c[0]]||0)>0).map(c=>{const k=c[0],qn=S.hold[k],val=qn*P[k].p,p=val-S.cost[k];return '<div class="li row" onclick="pick(\''+k+'\')"><div class="ic" style="background:'+c[3]+'">'+k[0]+'</div><div style="flex:1"><b>'+k+'</b><div class="s">'+nf(qn,8)+'</div><div class="s">Ср. цена '+pfs(S.cost[k]/qn,k)+'</div></div><div style="text-align:right"><b>'+nf(val)+' USDT</b><div class="s '+cl(p)+'">'+(p>=0?'+':'')+nf(p)+' ('+pc(p/S.cost[k]*100)+')</div></div></div>'}).join('')}
-if(v=='l')h+=TIPS.map(t=>'<div class="li"><b>'+t[0]+'</b><div class="mut" style="font-size:14px;margin-top:3px">'+t[1]+'</div></div>').join('')+'<button style="width:100%;margin-top:14px" onclick="resetAll()">Сбросить аккаунт</button>';
+C.filter(c=>(S.hold[c[0]]||0)>0).map(c=>{const k=c[0],qn=S.hold[k],val=qn*P[k].p,p=val-S.cost[k];return '<div class="li row" onclick="pick(\''+k+'\')"><div class="ic" style="background:'+c[3]+'">'+k[0]+'</div><div style="flex:1"><b>'+k+'</b><div class="s">'+nf(qn,8)+'</div><div class="s">Ср. цена '+pfs(S.cost[k]/qn,k)+'</div></div><div style="text-align:right"><b>'+nf(val)+' USDT</b><div class="s '+cl(p)+'">'+(p>=0?'+':'')+nf(p)+' ('+pc(p/S.cost[k]*100)+')</div></div></div>'}).join('')+statsHtml()+journalHtml()}
+if(v=='l')h+=TIPS.map(t=>'<div class="li"><b>'+t[0]+'</b><div class="mut" style="font-size:14px;margin-top:3px">'+t[1]+'</div></div>').join('')+'<button style="width:100%;margin-top:14px" onclick="snowTog()">Снег: '+(S.snow?'вкл':'выкл')+'</button><button style="width:100%;margin-top:10px" onclick="resetAll()">Сбросить аккаунт</button>';
 $('app').innerHTML=h;navSet();
 if(v=='t'){redraw();bindChart()}}
-navInit();draw();setInterval(tick,2500);tick();
+navInit();snowInit();draw();setInterval(tick,2500);tick();
 </script></body></html>
