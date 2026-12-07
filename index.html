@@ -33,15 +33,15 @@ select.pair{font-size:22px;font-weight:700;background:transparent;width:auto;pad
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:7px 0}.g4 button{padding:7px 0;font-size:12px;color:var(--mut)}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
 .go{width:100%;padding:14px;font-weight:600;font-size:16px;color:#fff;margin-top:8px;border-radius:14px}.go.b{background:var(--up)}.go.s2{background:var(--dn)}.ac{background:var(--ac);color:#fff;width:100%;font-weight:600;padding:14px;border-radius:14px}
-.cols{display:grid;grid-template-columns:57% 1fr;gap:12px;margin-top:10px;background:var(--card);border-radius:20px;padding:12px}
-.ob{font-size:12px;padding:2px 3px;border-radius:3px;font-variant-numeric:tabular-nums}.ob span:last-child{color:var(--tx)}.obm{font-size:17px;font-weight:700;padding:6px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;margin-top:10px;background:var(--card);border-radius:20px;padding:12px}
+.ob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;font-size:12px;padding:2px 3px;border-radius:3px;font-variant-numeric:tabular-nums;color:var(--tx)}.ob span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ob span:last-child{text-align:right}.ob.t{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;font-size:10.5px}.ob.t span:nth-child(2){text-align:right}.ob.s{color:var(--mut);font-size:11px}.obm{font-size:17px;font-weight:700;padding:6px 0}
 .oc{padding:12px 0;border-bottom:.5px solid var(--ln)}.tag{font-size:11px;padding:2px 6px;border-radius:5px;background:var(--in)}
 .card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px}
 nav{position:fixed;left:14px;right:14px;max-width:532px;margin:0 auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:68px;border-radius:36px;padding:6px;display:flex;z-index:5;
 background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:.5px solid var(--glassln);
 box-shadow:0 10px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.07);transition:height .3s cubic-bezier(.3,1,.4,1)}
 nav.min{height:56px}nav.min span{display:none}
-.cap{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:30px;background:var(--cap);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 2px 9px rgba(255,255,255,.16);transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
+.cap{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:30px;background:var(--cap);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 2px 9px rgba(255,255,255,.16);transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
 .cap::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(125deg,rgba(255,255,255,.75),rgba(110,170,255,.4) 28%,rgba(255,255,255,0) 50%,rgba(255,150,110,.4) 78%,rgba(255,255,255,.65));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.85}
 nav button{flex:1;position:relative;z-index:1;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;padding:0;border-radius:30px}
 nav button.on{color:var(--ac)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -56,6 +56,20 @@ textarea{font:inherit;font-size:16px;width:100%;padding:11px;border-radius:12px;
 .alr{padding:3px 0;font-weight:600}
 .nt{margin-top:8px;padding:8px 10px;background:var(--in);border-radius:10px;font-size:13px;word-break:break-word}
 sup{font-size:11px;font-weight:700}
+html,body{overflow-x:hidden;overscroll-behavior-x:none;max-width:100%}
+body{touch-action:pan-y}
+.tf{touch-action:pan-x pan-y;scrollbar-width:none}.tf::-webkit-scrollbar{display:none}
+.cols>div{min-width:0}
+@media(max-width:389px){.cols{grid-template-columns:1fr}}
+nav button{min-width:0;font-size:10.5px}
+.card .li:last-child{border:0}
+.bk{background:transparent;color:var(--ac);padding:6px 0;font-size:17px;border-radius:0;margin:2px 0 4px}
+.art{-webkit-user-select:text;user-select:text}.art h2{font-size:28px;margin:4px 0 12px;letter-spacing:-.3px;line-height:1.15}
+.art p,.art li{font-size:16px;line-height:1.5}.art ul,.art ol{padding-left:22px}.art li{margin:5px 0}
+.ex{background:var(--card);border-radius:16px;padding:12px 14px;margin:14px 0;font-size:15px;line-height:1.45}
+.ex td{padding:5px 4px;font-size:15px}
+.tip{border-left:3px solid var(--ac);padding:4px 12px;margin:14px 0;color:var(--mut);font-size:15px;line-height:1.45}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--in);margin:14px 0 4px}.bar i{display:block;height:100%}
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav><div id="msg"></div>
 <script>
@@ -66,6 +80,12 @@ const C=[['BTC','Bitcoin',0,'#f7931a',2,5],['ETH','Ethereum',0,'#627eea',2,4],['
 const cc=s=>C.find(x=>x[0]==s);
 const FEE=0.001,EPS=1e-9,r8=x=>Math.round(x*1e8)/1e8,rnd=Math.random;
 let P={},FRESH=false;
+function snap(force){if(!FRESH)return;const t=Date.now(),e=eq(),inv=100+S.refills*50;if(!isFinite(e))return;const L=S.eqh,l=L[L.length-1];
+if(!force&&l&&inv==l[2]&&(t-l[0]<60000||Math.abs(e-l[1])<1e-6))return;
+L.push([t,e,inv]);if(L.length>400)S.eqh=L.filter((x,i)=>i==0||i>=L.length-120||i%2==0);save()}
+function favCoin(){let b=null;Object.keys(S.cn).forEach(k=>{const q=S.cn[k],n=q.b+q.s;if(n>0&&(!b||n>b.n||(n==b.n&&q.v>b.v)))b={coin:k,n,v:q.v}});return b}
+function portfolio(){const e=eq(),inv=100+S.refills*50,lk=lockU(),coins=Object.keys(S.hold).reduce((a,c)=>a+S.hold[c]*P[c].p,0);let b=0,s=0;Object.keys(S.cn).forEach(k=>{b+=S.cn[k].b;s+=S.cn[k].s});const t=S.stats;
+return{e,inv,pn:e-inv,ret:(e-inv)/inv*100,free:Math.max(0,S.cash-lk),lk,coins,buys:b,sells:s,total:b+s,closed:t.n,wr:t.w+t.l>0?t.w/(t.w+t.l)*100:0,fav:favCoin(),since:S.t0?Date.now()-S.t0:0}}
 function newStats(){return{n:0,w:0,l:0,sum:0,cum:0,peak:0,mdd:0,best:null,worst:null}}
 function addStat(st,pnl,coin,t){st.n++;if(pnl>0)st.w++;else if(pnl<0)st.l++;st.sum+=pnl;st.cum+=pnl;if(st.cum>st.peak)st.peak=st.cum;st.mdd=Math.max(st.mdd,st.peak-st.cum);
 if(!st.best||pnl>st.best.pnl)st.best={pnl,coin,t};if(!st.worst||pnl<st.worst.pnl)st.worst={pnl,coin,t}}
@@ -78,7 +98,7 @@ if(hit.length){const dn=S.alerts.filter(a=>a.done).sort((x,y)=>y.done-x.done).sl
 function delAlert(id){S.alerts=S.alerts.filter(a=>a.id!=id);save()}
 function clearDone(){S.alerts=S.alerts.filter(a=>!a.done);save()}
 function setNote(id,r,e,o){const h=S.hist.find(x=>x.id==id);if(!h)return false;r=String(r||'').trim().slice(0,500);e=String(e||'').trim().slice(0,500);o=String(o||'').trim().slice(0,500);if(r||e||o)h.note={r,e,o};else delete h.note;save();return true}
-const newS=()=>({v:2,cash:100,hold:{},cost:{},orders:[],hist:[],refills:0,seq:1,rate:null,rateT:0,fav:[],stats:newStats(),alerts:[],aseq:1,hseq:1,snow:true});
+const newS=()=>({v:2,cash:100,hold:{},cost:{},orders:[],hist:[],refills:0,seq:1,rate:null,rateT:0,fav:[],stats:newStats(),alerts:[],aseq:1,hseq:1,snow:true,t0:0,cn:{},eqh:[]});
 let S=newS();
 function clean(j){const ok=c=>!!cc(c),nm=x=>isFinite(x)?+x:0,s=newS();
 s.cash=Math.max(0,nm(j.cash));s.refills=Math.max(0,Math.floor(nm(j.refills)));s.seq=Math.max(1,Math.floor(nm(j.seq))||1);s.rate=j.rateT&&j.rate>0?+j.rate:null;s.rateT=s.rate?nm(j.rateT):0;
@@ -91,6 +111,10 @@ s.hist=(j.hist||[]).filter(x=>x&&ok(x.coin)&&(x.side=='b'||x.side=='s')&&['marke
 const ps=j.stats,bw=b=>b&&ok(b.coin)&&isFinite(b.pnl)?{pnl:+b.pnl,coin:b.coin,t:nm(b.t)}:null;
 s.stats=ps&&isFinite(ps.n)&&ps.n>=0?{n:Math.floor(ps.n),w:Math.floor(nm(ps.w)),l:Math.floor(nm(ps.l)),sum:nm(ps.sum),cum:nm(ps.cum),peak:nm(ps.peak),mdd:Math.max(0,nm(ps.mdd)),best:bw(ps.best),worst:bw(ps.worst)}:rebuildStats(s.hist);
 s.alerts=(j.alerts||[]).filter(a=>a&&ok(a.coin)&&a.price>0&&(a.dir=='u'||a.dir=='d')).slice(0,60).map(a=>({id:nm(a.id),coin:a.coin,price:+a.price,dir:a.dir,t:nm(a.t),done:nm(a.done),hp:nm(a.hp)}));let am=Math.max(0,Math.floor(nm(j.aseq))-1);s.alerts.forEach(a=>{if(a.id>am)am=a.id});s.aseq=am+1;s.snow=j.snow!==false;
+const cnr=hh=>{const o={};hh.forEach(x=>{const q=o[x.coin]||(o[x.coin]={b:0,s:0,v:0});if(x.side=='b')q.b++;else q.s++;q.v+=x.tot});return o};
+if(j.cn&&typeof j.cn=='object'){s.cn={};Object.keys(j.cn).forEach(k=>{const q=j.cn[k];if(ok(k)&&q)s.cn[k]={b:Math.max(0,Math.floor(nm(q.b))),s:Math.max(0,Math.floor(nm(q.s))),v:Math.max(0,nm(q.v))}})}else s.cn=cnr(s.hist);
+s.t0=nm(j.t0)>0?nm(j.t0):(s.hist.length?s.hist[s.hist.length-1].t:0);
+s.eqh=Array.isArray(j.eqh)?j.eqh.filter(a=>Array.isArray(a)&&a.length>=3&&isFinite(a[0])&&isFinite(a[1])&&isFinite(a[2])).slice(-400).map(a=>[+a[0],+a[1],+a[2]]).sort((a,b)=>a[0]-b[0]):[];
 s.fav=(j.fav||[]).filter(ok);return s}
 const lockU=()=>S.orders.reduce((a,o)=>o.side=='b'?a+o.qty*o.price:a,0);
 const lockC=c=>S.orders.reduce((a,o)=>o.side=='s'&&o.coin==c?a+o.qty:a,0);
@@ -115,7 +139,7 @@ function book(c){const mk=s=>{const m=new Map();(BK[c]||[]).filter(o=>o.s==s&&o.
 const a=mk('a'),b=mk('b');while(a.length&&b.length&&b[0].p>=a[0].p){a.shift();b.shift()}return{a,b}}
 function botInit(){C.forEach(c=>{BK[c[0]]=[];if(P[c[0]]&&P[c[0]].p>0)BOTS.forEach((b,i)=>refresh(c[0],i))})}
 function botTick(n){C.forEach(c=>{const k=c[0];sanitize(k);BOTS.forEach((b,i)=>{if(n%b.ev==i%b.ev)refresh(k,i)});
-const B=book(k);if(!B.a.length||!B.b.length)return;const ch=P[k].p-(P[k].lp||P[k].p);P[k].lp=P[k].p;TR[k]=TR[k]||[];
+const B=book(k);if(!B.a.length||!B.b.length)return;const ch=P[k].p-(P[k].lp||P[k].p);P[k].lp=P[k].p;TR[k]=TR[k]||[];if(!TR[k].length){let tt=Date.now();for(let j=0;j<14;j++){tt-=1500+rnd()*3500;const s=rnd()<.5?'b':'s',p=s=='b'?B.a[0].p:B.b[0].p;TR[k].push({t:tt,p,q:(40+rnd()*rnd()*3000)/p,s})}}
 for(let j=0,m=1+Math.floor(rnd()*3);j<m;j++){const s=rnd()<(ch>0?.65:ch<0?.35:.5)?'b':'s',p=s=='b'?B.a[0].p:B.b[0].p;TR[k].unshift({t:Date.now(),p,q:(40+rnd()*rnd()*3000)/p,s})}
 if(TR[k].length>40)TR[k].length=40})}
 /* ---- исполнение против стакана ---- */
@@ -127,7 +151,7 @@ function fill(o,tot,type){const c=o.coin,qty=o.qty,price=tot/qty;let pnl,fee,fa;
 if(o.side=='b'){S.cash-=tot;S.hold[c]=r8((S.hold[c]||0)+qty*(1-FEE));S.cost[c]=(S.cost[c]||0)+tot;fee=qty*FEE;fa=c}
 else{const h=S.hold[c],cs=S.cost[c]*qty/h;fee=tot*FEE;S.hold[c]=r8(h-qty);S.cost[c]=Math.max(0,S.cost[c]-cs);S.cash+=tot-fee;pnl=tot-fee-cs;fa='USDT'}
 if((S.hold[c]||0)<1e-9){S.hold[c]=0;S.cost[c]=0}if(Math.abs(S.cash)<1e-9)S.cash=0;
-const ts=Date.now();S.hist.unshift({id:S.hseq++,t:ts,coin:c,side:o.side,type,price,qty,tot,fee,fa,pnl});if(pnl!==undefined)addStat(S.stats,pnl,c,ts);if(S.hist.length>300)S.hist.pop()}
+const ts=Date.now();S.hist.unshift({id:S.hseq++,t:ts,coin:c,side:o.side,type,price,qty,tot,fee,fa,pnl});if(pnl!==undefined)addStat(S.stats,pnl,c,ts);if(!S.t0)S.t0=ts;const cq=S.cn[c]||(S.cn[c]={b:0,s:0,v:0});if(o.side=='b')cq.b++;else cq.s++;cq.v+=tot;snap(true);if(S.hist.length>300)S.hist.pop()}
 function place(x){if(!FRESH)return{e:'Нет актуальных цен: торговля приостановлена'};const m=P[x.coin].p,qty=r8(x.qty);
 if(!(qty>0))return{e:'Введите количество'};
 if(x.type=='market'){const w=walk(x.coin,x.side,qty,0);if(!w)return{e:'Недостаточно ликвидности в стакане'};
@@ -145,7 +169,7 @@ if(o.type=='stop'&&!o.trig){if(o.side=='b'?p>=o.stop:p<=o.stop)o.trig=true;else 
 const w=walk(o.coin,o.side,o.qty,o.price);if(w){S.orders.splice(S.orders.indexOf(o),1);take(o.coin,w);fill(o,w.cost,o.type);done.push(o)}}
 if(done.length)save();return done}
 function cancel(id){S.orders=S.orders.filter(o=>o.id!=id);save()}
-function deposit(){if(S.cash>=1)return false;S.cash+=50;S.refills++;save();return true}
+function deposit(){if(S.cash>=1)return false;S.cash+=50;S.refills++;snap(true);save();return true}
 /*END*/
 const IV={'1м':['1m',6e4],'15м':['15m',9e5],'1ч':['1h',36e5],'4ч':['4h',144e5],'1Д':['1d',864e5]},TN={limit:'Лимит',market:'Рынок',stop:'Стоп-лимит'};
 const $=id=>document.getElementById(id);
@@ -252,17 +276,18 @@ function submit(){const r=place({coin:sel,side,type:ot,qty:flq(g('am')),price:ot
 function cnl(id){cancel(id);msg('Ордер отменён');draw()}
 function setSide(s){side=s;draw()}function setOt(t){ot=t;draw()}
 function dep(){msg(deposit()?'Баланс пополнен на 50 USDT':'Пополнение доступно, когда USDT почти закончились',!1);draw()}
-function pick(s){sel=s;v='t';off=0;cur=null;draw();loadK()}
+function pick(s){sel=s;v='t';off=0;cur=null;draw();loadK();scrollTo(0,0)}
 function setIv(i){iv=i;off=0;vis=70;draw();loadK()}
-function go(x){v=x;draw()}
+function go(x){const ch=v!=x;v=x;draw();if(ch)scrollTo(0,0)}
 function resetAll(){if(!window._r){window._r=1;msg('Нажми ещё раз для сброса аккаунта');setTimeout(()=>window._r=0,3000)}else{S=Object.assign(newS(),{rate:S.rate,rateT:S.rateT,snow:S.snow});save();window._r=0;msg('Аккаунт сброшен');draw()}}
 function mkList(){const L=C.filter(c=>(flt=='all'||flt=='vol'||(flt=='fav'?S.fav.includes(c[0]):flt=='up'?P[c[0]].ch>=0:P[c[0]].ch<0))&&(c[0]+c[1]).toLowerCase().includes(q.toLowerCase()));if(flt=='vol')L.sort((a,b)=>P[b[0]].vq-P[a[0]].vq);
 return L.map(c=>{const x=P[c[0]];return '<div class="li row" onclick="pick(\''+c[0]+'\')"><div class="ic" style="background:'+c[3]+'">'+c[0][0]+'</div><div style="flex:1"><b style="font-size:16px">'+c[0]+'</b><span class="mut">/USDT</span><div class="s">Объём '+fv(x.vq)+'</div></div><div style="text-align:right;flex:1"><b style="font-size:15px">'+pfs(x.p,c[0])+'</b><div class="s">≈ '+rub(x.p)+'</div></div><span class="pill '+cl(x.ch)+'">'+pc(x.ch)+'</span></div>'}).join('')||'<div class="mut li">Ничего не найдено</div>'}
 function obHtml(){const x=P[sel],d=cc(sel)[4],qd=Math.min(cc(sel)[5]+2,5),t2=t=>{const e=new Date(t);return p2(e.getHours())+':'+p2(e.getMinutes())+':'+p2(e.getSeconds())};
-if(obt=='t')return '<div class="row s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span><span>Время</span></div>'+(TR[sel]||[]).slice(0,16).map(t=>'<div class="ob row"><span class="'+(t.s=='b'?'up':'dn')+'">'+nf(t.p,d)+'</span><span>'+nf(t.q,qd)+'</span><span class="s">'+t2(t.t)+'</span></div>').join('');
+if(obt=='t'){const L=(TR[sel]||[]).slice(0,16);return '<div class="ob t s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span><span>Время</span></div>'+(L.map(t=>'<div class="ob t"><span class="'+(t.s=='b'?'up':'dn')+'">'+nf(t.p,d)+'</span><span>'+nf(t.q,qd)+'</span><span class="mut">'+t2(t.t)+'</span></div>').join('')||'<div class="s">Сделок пока нет</div>')}
 const B=book(sel),A=B.a.slice(0,8),D=B.b.slice(0,8),mx=Math.max(...A.map(l=>l.q),...D.map(l=>l.q),1e-9);
-const row=(l,c)=>{const w=Math.round(l.q/mx*100),col=c=='dn'?'246,70,93':'14,203,129';return '<div class="ob row" style="background:linear-gradient(to left,rgba('+col+',.18) '+w+'%,transparent '+w+'%)" onclick="fillPr('+l.p+')"><span class="'+c+'">'+nf(l.p,d)+'</span><span>'+nf(l.q,qd)+'</span></div>'};
-return '<div class="row s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span></div>'+A.slice().reverse().map(l=>row(l,'dn')).join('')+'<div class="obm '+cl(x.ch)+'">'+nf(x.p,d)+'</div><div class="s" style="margin-bottom:4px">≈ '+rub(x.p,0)+'</div>'+D.map(l=>row(l,'up')).join('')}
+const row=(l,c)=>{const w=Math.round(l.q/mx*100),col=c=='dn'?'246,70,93':'14,203,129';return '<div class="ob" style="background:linear-gradient(to left,rgba('+col+',.18) '+w+'%,transparent '+w+'%)" onclick="fillPr('+l.p+')"><span class="'+c+'">'+nf(l.p,d)+'</span><span>'+nf(l.q,qd)+'</span></div>'};
+return '<div class="ob s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span></div>'+A.slice().reverse().map(l=>row(l,'dn')).join('')+'<div class="obm '+cl(x.ch)+'">'+nf(x.p,d)+'</div><div class="s" style="margin-bottom:4px">≈ '+rub(x.p,0)+'</div>'+D.map(l=>row(l,'up')).join('')}
+function setObt(k){obt=k;$('obB').className=k=='b'?'on':'';$('obT').className=k=='t'?'on':'';$('ob').innerHTML=obHtml()}
 function fav(s){const i=S.fav.indexOf(s);i<0?S.fav.push(s):S.fav.splice(i,1);save();draw()}
 function zoomAt(cx,f){if(ks().length<2)return;const V=view(),pw=$('chart').clientWidth-52,i0=V.s+cx/(pw/vis),nv=Math.min(Math.max(vis*f,15),V.m);off=V.m-nv-(i0-cx/(pw/nv));vis=nv;view()}
 function fillPr(p){if($('pr')){$('pr').value=fix(p,cc(sel)[4]);onP()}}
@@ -271,7 +296,7 @@ return L.map(o=>'<div class="oc"><div class="row"><div><b>'+o.coin+'/USDT</b> <s
 function histHtml(all){const L=S.hist.filter(h=>all||!onlyP||h.coin==sel).slice(0,30);
 return L.map(h=>'<div class="oc"><div class="row"><div><b>'+h.coin+'/USDT</b> <span class="tag '+(h.side=='b'?'up':'dn')+'">'+TN[h.type]+' · '+(h.side=='b'?'Покупка':'Продажа')+'</span><div class="s">'+new Date(h.t).toLocaleString('ru-RU')+'</div></div><button style="padding:6px 11px;font-size:12px" onclick="openNote('+h.id+')">'+(h.note?'Заметка ✎':'+ Заметка')+'</button></div><div class="g3 s"><div>Цена<br><span class="tx">'+pfs(h.price,h.coin)+'</span></div><div>Кол-во<br><span class="tx">'+nf(h.qty,cc(h.coin)[5])+'</span></div><div>Сумма<br><span class="tx">'+nf(h.tot)+'</span></div></div><div class="s" style="margin-top:4px">Комиссия: '+(h.fa=='USDT'?nf(h.fee,4):nf(h.fee,8))+' '+h.fa+(h.pnl!==undefined?' · PnL: <span class="'+cl(h.pnl)+'">'+(h.pnl>=0?'+':'')+nf(h.pnl)+' USDT</span>':'')+'</div>'+noteHtml(h)+'</div>').join('')||'<div class="s li">История пуста</div>'}
 const availTxt=()=>side=='b'?nf(availU())+' USDT':nf(availC(sel),cc(sel)[5])+' '+sel;
-function upd(){if(!ready)return;if($('bn'))$('bn').innerHTML=banner();if(v=='m')$('lst').innerHTML=mkList();else if(v=='t'){const x=P[sel],d=cc(sel)[4];$('px').textContent=nf(x.p,d);$('px').className='big '+cl(x.ch);$('pr2').textContent='≈ '+rub(x.p)+'';$('chg').textContent=pc(x.ch);$('chg').className=cl(x.ch);$('hi').textContent=nf(x.hi,d);$('lo').textContent=nf(x.lo,d);$('vb').textContent=fv(x.vb||0);$('vq').textContent=fv(x.vq);redraw();$('ob').innerHTML=obHtml();$('av').textContent=availTxt();$('ol').innerHTML=tab=='o'?ordersHtml():histHtml();$('oc').textContent='Ордера ('+S.orders.filter(o=>!onlyP||o.coin==sel).length+')'}else if(v=='w')draw()}
+function upd(){if(!ready)return;if($('bn'))$('bn').innerHTML=banner();if(v=='m')$('lst').innerHTML=mkList();else if(v=='t'){const x=P[sel],d=cc(sel)[4];$('px').textContent=nf(x.p,d);$('px').className='big '+cl(x.ch);$('pr2').textContent='≈ '+rub(x.p)+'';$('chg').textContent=pc(x.ch);$('chg').className=cl(x.ch);$('hi').textContent=nf(x.hi,d);$('lo').textContent=nf(x.lo,d);$('vb').textContent=fv(x.vb||0);$('vq').textContent=fv(x.vq);redraw();$('ob').innerHTML=obHtml();$('av').textContent=availTxt();$('ol').innerHTML=tab=='o'?ordersHtml():histHtml();$('oc').textContent='Ордера ('+S.orders.filter(o=>!onlyP||o.coin==sel).length+')'}else if(v=='w'||v=='p')draw()}
 async function tick(){if(busy)return;busy=1;try{n++;
 if(!ready){if(n<=2||n%4==0)await pull(true)}else if(stale){if(Date.now()>=probeAt){probeBo=(await pull(true))?5000:Math.min(probeBo*1.6,30000);probeAt=Date.now()+probeBo}}else if(n%PV[pvi].poll==0)await pull(false);
 if(n%24==1)rateTick();
@@ -280,11 +305,90 @@ if(ready){if(!av(iv)){iv='1ч';off=0;vis=70;sw=true}
 botTick(n);tickK();
 if(FRESH&&(n%(PV[pvi].poll>1?20:6)==0||(ks().length<2&&n%4==0)))loadK(true);
 const f=match();if(f.length){msg('Исполнен ордер: '+f.map(o=>o.coin+' '+(o.side=='b'?'покупка':'продажа')).join(', '));if(v!='t')draw()}
-const al=checkAlerts();if(al.length){notifyAl(al);if(alOpen)alSheet()}if(was&&!stale)msg('Связь восстановлена');if(FRESH&&n%4==0)cacheP()}
+if(FRESH)snap(false);const al=checkAlerts();if(al.length){notifyAl(al);if(alOpen)alSheet()}if(was&&!stale)msg('Связь восстановлена');if(FRESH&&n%4==0)cacheP()}
 if(ready&&!shown){shown=true;draw();loadK()}else if(!ready&&n==3)draw();
 if(sw){sw=false;if(v=='t')draw();loadK(true)}
 upd()}catch(e){}busy=0}
-const TIPS=[['Свечи','Каждая свеча — период времени. Тело: цена открытия и закрытия, линии: максимум и минимум. Зелёная — цена выросла, красная — упала. Столбики внизу — объём торгов.'],['MA (скользящая средняя)','Линии на графике: средняя цена за последние 7, 25 и 99 свечей. Помогают увидеть тренд.'],['Рыночный ордер','Сделка сразу по текущей цене.'],['Лимитный ордер','Купить не дороже или продать не дешевле заданной цены. Сумма резервируется, пока ордер не исполнен или не отменён.'],['Стоп-лимит','Две цены: стоп (когда сработать) и лимит (по какой цене выставить ордер). Продажа: срабатывает при падении до стопа. Покупка: при росте до стопа.'],['Комиссия','0,1% с каждой сделки: при покупке удерживается в монете, при продаже в USDT.'],['Средняя цена','Сколько в среднем ты заплатил за одну монету, с учётом комиссии.'],['PnL','Прибыль или убыток: текущая стоимость минус вложенное.'],['Стакан','Заявки других трейдеров: красные на продажу, зелёные на покупку.'],['FOMO','Страх упустить рост: покупка на пике из-за ажиотажа. Частая ошибка новичков.']];
+const ARTS=[
+{id:'b1',sec:'Основы',t:'Что такое криптовалюта',d:'Цифровые деньги без банка и как формируется их цена',m:3,b:`<p>Криптовалюта — это цифровые деньги, которые существуют только в интернете. Ими не управляет банк или государство: записи о том, у кого сколько монет, хранятся в общей базе, которую одновременно ведут тысячи компьютеров по всему миру.</p>
+<p>Первая и самая известная криптовалюта — <b>Биткоин (BTC)</b>, она появилась в 2009 году. Вторая по значимости — <b>Эфир (ETH)</b>. Все остальные монеты часто называют «альткоинами», то есть альтернативой биткоину.</p>
+<p><b>Откуда берётся цена?</b> Так же, как на рынке: если людей, которые хотят купить монету, становится больше, чем тех, кто хочет продать, цена растёт. Если наоборот — падает.</p>
+<div class="ex"><b>Пример.</b> На рынок пришла новость, что известная компания принимает оплату в монете. Покупателей стало больше, продавцы стали просить больше, и цена пошла вверх. А если появляются слухи о запрете, многие бросаются продавать, и цена падает.</div>
+<div class="tip">В CryptoX деньги виртуальные, а цены настоящие. Поэтому можно спокойно учиться, не рискуя своими деньгами.</div>`},
+{id:'b2',sec:'Основы',t:'Что такое блокчейн',d:'Общая тетрадь, которую нельзя тайно исправить',m:3,b:`<p>Блокчейн — это «цепочка блоков». Представь общую тетрадь, где записаны все переводы: «Аня отправила Боре 0,1 BTC». Копия этой тетради есть у тысяч людей, и все следят, чтобы записи совпадали.</p>
+<p>Записи собираются в страницы — <b>блоки</b>. Каждый новый блок «приклеивается» к предыдущему особым цифровым отпечатком. Поэтому подделать старую запись незаметно нельзя: отпечатки перестанут совпадать, и сеть это увидит.</p>
+<ul><li><b>Нет главного.</b> Тетрадь не принадлежит одной компании.</li><li><b>Записи не стираются.</b> Что записано, то остаётся навсегда.</li><li><b>Все проверяют всех.</b> Специальные участники (майнеры или валидаторы) подтверждают, что перевод честный.</li></ul>
+<div class="ex"><b>Как проходит перевод.</b> Аня отправляет Боре монету. Сеть проверяет, что у Ани она есть. Перевод попадает в новый блок, блок добавляют в цепочку, и Боря видит монету у себя. Обычно это занимает от секунд до нескольких минут.</div>`},
+{id:'b3',sec:'Основы',t:'Биткоин, эфир и стейблкоины',d:'Чем отличаются главные монеты и что значит BTC/USDT',m:3,b:`<p><b>Биткоин (BTC)</b> часто называют «цифровым золотом». Его выпуск ограничен: всего будет 21 миллион монет. Примерно раз в четыре года награда майнерам уменьшается вдвое (это называется халвинг), поэтому новых монет становится всё меньше.</p>
+<p><b>Эфир (ETH)</b> — это платформа, на которой работают «умные контракты»: программы, которые сами выполняют условия сделки. На ней делают игры, обменники и многое другое.</p>
+<p><b>Стейблкоины</b> (например, USDT) стараются держать цену около одного доллара. Они нужны, чтобы быстро «переждать» бурю на рынке или измерять цену других монет.</p>
+<div class="ex"><b>Что значит BTC/USDT?</b> Это пара: сколько USDT (то есть примерно долларов) стоит один биткоин. Если пара показывает 100 000, то 1 BTC стоит около 100 000 долларов. Когда ты покупаешь BTC, ты платишь USDT.</div>`},
+{id:'b4',sec:'Основы',t:'Кошельки, ключи и биржи',d:'Где хранятся монеты и как их не потерять',m:3,b:`<p><b>Кошелёк</b> не хранит сами монеты. Он хранит секретные ключи, которые доказывают, что монеты твои. Кто знает ключ, тот управляет монетами.</p>
+<ul><li><b>Приватный ключ и seed-фраза</b> (12–24 слова) — это как пароль и ключ от сейфа в одном. Никому и никогда их не показывай.</li><li><b>Биржа (CEX)</b> — компания, которая хранит монеты за тебя и даёт удобный терминал для торговли. Binance, OKX и Bybit — биржи.</li><li><b>Децентрализованная биржа (DEX)</b> — программа в блокчейне. Монеты остаются в твоём кошельке.</li></ul>
+<div class="tip">Правила безопасности: включи двухфакторную защиту, не переходи по ссылкам из чатов, и помни, что настоящая поддержка никогда не просит seed-фразу.</div>`},
+{id:'t1',sec:'Торговля и ордера',t:'Как работает биржа: стакан и спред',d:'Кто покупает, кто продаёт и почему цена двигается',m:4,b:`<p>На бирже нет «цены от продавца». Покупатели и продавцы выставляют <b>заявки</b>: «куплю столько-то по такой-то цене» или «продам». Все заявки собраны в списке — <b>стакане</b>.</p>
+<ul><li><b>Красные строки</b> — заявки на продажу (чем выше цена, тем дальше от центра).</li><li><b>Зелёные строки</b> — заявки на покупку.</li><li>Посередине — последняя цена, по которой прошла сделка.</li></ul>
+<p><b>Спред</b> — разница между лучшей ценой покупки и лучшей ценой продажи. Чем он меньше, тем ликвиднее рынок.</p>
+<div class="ex"><b>Пример.</b> Лучшая заявка на покупку: 100,00. Лучшая на продажу: 100,10. Спред — 0,10. Если купить «по рынку», ты заплатишь 100,10. Если тут же продать «по рынку», получишь 100,00. Эти 0,10 — цена мгновенной сделки.</div>
+<div class="tip">В CryptoX заявки в стакане выставляют виртуальные участники рынка рядом с реальной ценой. Твои рыночные ордера «съедают» эти заявки, как на настоящей бирже.</div>`},
+{id:'t2',sec:'Торговля и ордера',t:'Рыночный и лимитный ордер',d:'Купить сразу или подождать нужной цены',m:4,b:`<p><b>Рыночный ордер</b> — «купи (продай) прямо сейчас по лучшим доступным ценам». Сделка проходит мгновенно, но цену ты не выбираешь. Если сумма большая, она может «пройти» через несколько строк стакана, и средняя цена выйдет хуже. Это называется проскальзыванием.</p>
+<p><b>Лимитный ордер</b> — «куплю не дороже такой-то цены» или «продам не дешевле». Он ждёт в стакане, пока рынок дойдёт до твоей цены.</p>
+<div class="ex"><b>Пример.</b> Биткоин стоит 100 000, а ты хочешь купить дешевле. Ставишь лимитный ордер на покупку по 98 000. Пока цена выше, ничего не происходит. Как только она опустится до 98 000, покупка исполнится.</div>
+<ul><li>Под лимитный ордер на покупку деньги <b>резервируются</b>: ты не сможешь потратить их дважды.</li><li>Отмена ордера возвращает резерв.</li><li>Если поставить лимит на покупку выше рынка, он исполнится сразу по рыночной цене: выгодная цена не пропадёт.</li></ul>`},
+{id:'t3',sec:'Торговля и ордера',t:'Стоп-лимит, стоп-лосс и тейк-профит',d:'Как заранее защитить деньги и зафиксировать прибыль',m:5,b:`<p><b>Стоп-лимит</b> — ордер с двумя ценами. <b>Стоп-цена</b> — это «спусковой крючок»: когда рынок до неё доходит, ордер включается. <b>Лимитная цена</b> — по какой цене он после этого пытается купить или продать.</p>
+<p><b>Стоп-лосс</b> — защитная продажа. Если цена пойдёт против тебя, ты выходишь с небольшим убытком, а не ждёшь, пока он вырастет.</p>
+<div class="ex"><b>Пример.</b> Ты купил монету по 100. Ставишь продажу «стоп-лимит»: стоп 95, лимит 94,5. Пока цена выше 95, ничего не происходит. Если упадёт до 95, ордер включится и продаст монету не дешевле 94,5.</div>
+<p>Лимит ставят чуть ниже стопа, чтобы ордер точно исполнился при быстром падении. Правила в CryptoX такие:</p>
+<ul><li><b>Продажа:</b> стоп ниже текущей цены, лимит не выше стопа.</li><li><b>Покупка:</b> стоп выше текущей цены, лимит не ниже стопа.</li></ul>
+<p><b>Тейк-профит</b> — это фиксация прибыли. Купил по 100 и хочешь выйти на 110: ставишь лимитную продажу по 110.</p>
+<div class="tip">Риск: если цена пролетит мимо лимита очень быстро, ордер не исполнится и останется ждать.</div>`},
+{id:'t4',sec:'Торговля и ордера',t:'Комиссии и проскальзывание',d:'Почему сразу после покупки ты немного «в минусе»',m:3,b:`<p>Биржа берёт комиссию с каждой сделки. В CryptoX она <b>0,1%</b>. При покупке комиссия удерживается в монетах, при продаже — в USDT.</p>
+<div class="ex"><b>Пример.</b> Ты покупаешь монет на 100 USDT. Комиссия 0,1%, значит, на счёт придёт монет примерно на 99,9 USDT. Потом ты продаёшь всё: ещё минус 0,1%. Круг «купил и продал» стоит около 0,2% плюс разница между ценой покупки и продажи (спред).</div>
+<p>Поэтому частые сделки «туда-сюда» съедают прибыль, даже если цена почти не двигается.</p>
+<p><b>Проскальзывание</b> возникает, когда ордер большой и не помещается в лучшую строку стакана. Часть покупается дороже. На маленьких суммах этого почти не видно.</p>`},
+{id:'c1',sec:'Графики',t:'Японские свечи',d:'Как прочитать одну свечу за пару секунд',m:4,b:`<p>Одна свеча показывает, что делала цена за один период: минуту, час, день. У неё четыре числа:</p>
+<ul><li><b>Открытие</b> — цена в начале периода.</li><li><b>Закрытие</b> — цена в конце.</li><li><b>Максимум</b> и <b>минимум</b> — самая высокая и самая низкая цена за период.</li></ul>
+<p>Широкая часть — <b>тело</b> (между открытием и закрытием). Тонкие линии — <b>тени</b> (до максимума и минимума). Если закрытие выше открытия, свеча <b>зелёная</b>, если ниже — <b>красная</b>.</p>
+<div class="ex"><b>Пример.</b> Часовая свеча: открытие 100, максимум 106, минимум 98, закрытие 104. Она зелёная, тело от 100 до 104, верхняя тень до 106, нижняя до 98.</div>
+<ul><li>Длинное тело — сильное движение в одну сторону.</li><li>Длинная верхняя тень — цену подняли, но продавцы вернули её вниз.</li><li>Длинная нижняя тень — цену уронили, но покупатели выкупили.</li></ul>`},
+{id:'c2',sec:'Графики',t:'Таймфреймы и объём',d:'Какой период выбрать и что значат столбики внизу',m:3,b:`<p><b>Таймфрейм</b> — это период одной свечи. В CryptoX это 1м, 15м, 1ч, 4ч и 1Д. Мелкие таймфреймы показывают много «шума», крупные — общую картину.</p>
+<div class="ex"><b>Совет новичку.</b> Сначала открой дневной график (1Д), чтобы понять, куда движется рынок в целом. Потом приблизь до 1ч или 15м, чтобы выбрать момент для сделки.</div>
+<p><b>Объём</b> — это столбики внизу графика. Они показывают, сколько монет торговали за период. Высокий столбик значит, что на рынке много активности.</p>
+<ul><li>Рост цены на большом объёме выглядит надёжнее, чем рост на маленьком.</li><li>Резкий всплеск объёма часто бывает перед сильным движением или после новости.</li></ul>
+<div class="tip">График листается пальцем, масштаб меняется двумя пальцами (или кнопками ＋ и －), а тап по свече показывает её данные.</div>`},
+{id:'c3',sec:'Графики',t:'Тренд, поддержка, сопротивление и MA',d:'Простые ориентиры на графике',m:4,b:`<p><b>Тренд</b> — общее направление цены. В восходящем тренде каждый новый пик и каждая впадина выше предыдущих. В нисходящем — ниже. Если цена болтается в коридоре, это боковик.</p>
+<p><b>Поддержка</b> — уровень, от которого цена уже несколько раз отскакивала вверх. <b>Сопротивление</b> — уровень, от которого она отскакивала вниз. Чем больше касаний, тем заметнее уровень.</p>
+<div class="ex"><b>Пример.</b> Монета три раза падала до 90 и каждый раз отскакивала. Значит, 90 — поддержка. Если цена её пробивает, это тревожный сигнал: многие могут начать продавать.</div>
+<p><b>MA (скользящая средняя)</b> — это линии на графике: средняя цена за последние 7, 25 и 99 свечей. Они сглаживают шум. Если цена держится выше линий, тренд, скорее всего, восходящий.</p>
+<div class="tip">Это ориентиры, а не гарантии. Рынок может развернуться в любой момент.</div>`},
+{id:'r1',sec:'Риски',t:'Волатильность',d:'Почему крипта так сильно скачет',m:3,b:`<p><b>Волатильность</b> — это насколько сильно и быстро меняется цена. У криптовалют она заметно выше, чем у привычных активов: движение на 5–10% за день бывает обычным делом.</p>
+<div class="ex"><b>Пример.</b> Ты вложил 100 USDT в монету. За день она упала на 10% — у тебя 90. Ещё через день выросла на 10% — стало 99, а не 100. Падение и рост на одинаковый процент не компенсируют друг друга.</div>
+<p>Высокая волатильность — это и возможность быстро заработать, и риск быстро потерять. Новичкам важно не поддаваться азарту.</p>
+<ul><li>Смотри изменение за 24 часа и размах «максимум — минимум».</li><li>Чем длиннее свечи на графике, тем волатильнее рынок.</li><li>Брать большую позицию на очень нервном рынке — плохая идея.</li></ul>`},
+{id:'r2',sec:'Риски',t:'Просадка',d:'Почему большие убытки так тяжело отыгрывать',m:4,b:`<p><b>Просадка</b> — это падение капитала от его максимума. Если у тебя было 100 USDT, а стало 70, просадка 30%.</p>
+<p>Главная проблема в том, что вернуться обратно труднее, чем упасть:</p>
+<div class="ex"><table style="width:100%;border-collapse:collapse"><tr><td><b>Просадка</b></td><td><b>Нужно вырасти</b></td></tr><tr><td>−10%</td><td>+11%</td></tr><tr><td>−20%</td><td>+25%</td></tr><tr><td>−30%</td><td>+43%</td></tr><tr><td>−50%</td><td>+100%</td></tr><tr><td>−75%</td><td>+300%</td></tr></table></div>
+<p>Поэтому цель — не «заработать любой ценой», а <b>не допускать больших просадок</b>.</p>
+<div class="tip">Максимальная просадка по закрытым сделкам считается автоматически и показана в твоём профиле.</div>`},
+{id:'r3',sec:'Риски',t:'Управление риском',d:'Сколько вкладывать в одну сделку',m:5,b:`<p>Профессионалы сначала думают не о том, сколько можно заработать, а о том, сколько можно потерять.</p>
+<p><b>Правило 1–2%.</b> Рискуй в одной сделке не более 1–2% капитала. При капитале 100 USDT это 1–2 USDT.</p>
+<div class="ex"><b>Как посчитать размер позиции.</b> Капитал 100, готов рисковать 2 USDT. Вход по 100, стоп-лосс по 95 (на 5% ниже). Размер позиции = 2 ÷ 0,05 = 40 USDT. Если цена дойдёт до стопа, ты потеряешь около 2 USDT, то есть 2% капитала.</div>
+<ul><li><b>Не клади всё в одну монету.</b> Падение одной не должно убить весь счёт.</li><li><b>Ставь стоп-лосс</b> сразу при входе, а не «потом».</li><li><b>FOMO</b> (страх упустить рост) заставляет покупать на пике. Не гонись за свечой.</li><li><b>Не усредняйся без плана:</b> докупать падающую монету «чтобы отыграться» — путь к большим потерям.</li></ul>`},
+{id:'p1',sec:'Практика',t:'Первая сделка за 5 шагов',d:'Пошаговая инструкция внутри CryptoX',m:3,b:`<ol><li><b>Выбери монету.</b> Открой «Рынки» и нажми, например, на BTC.</li><li><b>Посмотри на график.</b> На экране «Торговля» переключи период на 1Д, потом на 1ч. Листай график пальцем.</li><li><b>Купи.</b> Нажми «Купить», выбери «Рыночный», нажми 25% и проверь поле «Доступно». Потом нажми «Купить BTC».</li><li><b>Проверь результат.</b> Во вкладке «Активы» увидишь монеты, среднюю цену и прибыль или убыток.</li><li><b>Продай.</b> «Продать», тип «Рыночный», 100%, «Продать BTC». Итог появится в «Профиле».</li></ol>
+<div class="tip">Сразу после покупки ты будешь немного «в минусе»: это комиссия 0,1% и спред. Это нормально, так работает любая биржа.</div>`},
+{id:'p2',sec:'Практика',t:'Как поставить стоп-лосс и тейк-профит',d:'Защита и фиксация прибыли готовыми шагами',m:4,b:`<p>Допустим, ты купил BTC по 100 000.</p>
+<p><b>Стоп-лосс (защита):</b></p>
+<ol><li>«Торговля» → «Продать».</li><li>Тип ордера: «Стоп-лимит».</li><li>Стоп-цена: 95 000. Цена (лимит): 94 500.</li><li>Введи количество и нажми «Продать BTC».</li></ol>
+<p><b>Тейк-профит (фиксация прибыли):</b></p>
+<ol><li>«Продать» → тип «Лимит».</li><li>Цена: 110 000. Введи количество, нажми «Продать».</li></ol>
+<div class="tip">Монеты под ордер продажи резервируются, поэтому один и тот же объём нельзя продать дважды. Хочешь и защиту, и фиксацию — раздели монеты: например, половину под стоп-лосс, половину под тейк-профит.</div>
+<p>Открытые ордера видны под формой, их можно отменить в любой момент: резерв сразу вернётся.</p>`},
+{id:'p3',sec:'Практика',t:'Журнал сделок и уведомления',d:'Как учиться на своих ошибках и не следить за экраном',m:3,b:`<p><b>Журнал.</b> После сделки открой «Активы» → «Журнал сделок» и нажми «Заметка». Запиши три вещи: почему вошёл, чего ожидал и чем всё закончилось. Через неделю перечитай заметки вместе со статистикой в «Профиле»: ошибки обычно повторяются.</p>
+<div class="ex"><b>Пример заметки.</b> Причина: цена отскочила от поддержки 90. Ожидание: рост до 100. Результат: вышел на 97, закрыл с прибылью, но слишком рано.</div>
+<p><b>Ценовые уведомления.</b> На экране «Торговля» нажми колокольчик рядом с парой, выбери монету и введи цену. Когда цена дойдёт до этого уровня, вверху появится уведомление. Работает, пока приложение открыто.</p>`},
+{id:'p4',sec:'Практика',t:'Частые ошибки новичков',d:'Проверь себя перед каждой сделкой',m:3,b:`<ul><li><b>Всё в одну сделку.</b> Один неудачный вход съедает почти весь счёт.</li><li><b>Нет стоп-лосса.</b> «Подожду, вдруг отрастёт» превращает маленький убыток в большой.</li><li><b>Торговля на эмоциях.</b> Покупка из страха упустить (FOMO) или продажа в панике.</li><li><b>Слишком много сделок.</b> Каждая стоит комиссию, а на коротких сделках ещё и спред.</li><li><b>Нет записей.</b> Без журнала не видно, какие ошибки повторяются.</li><li><b>Гонка за «быстрыми иксами».</b> Хороший результат строится на аккуратных, повторяемых действиях.</li></ul>
+<div class="tip">Перед каждой сделкой задай три вопроса: где мой выход, если я неправ? Сколько я готов потерять? Почему я вхожу именно сейчас?</div>`}];
+const GLOSS=[['Альткоин','Любая криптовалюта, кроме биткоина.'],['Ask (аск)','Цена, по которой продавцы готовы продать. В стакане красные строки.'],['Bid (бид)','Цена, по которой покупатели готовы купить. В стакане зелёные строки.'],['Bull / Bear','Бычий рынок — цены растут; медвежий — падают.'],['DCA (усреднение)','Покупка на равные суммы через равные промежутки времени, независимо от цены.'],['DEX','Децентрализованная биржа: работает в блокчейне, монеты остаются у тебя в кошельке.'],['FOMO','Страх упустить рост. Из-за него покупают на пике.'],['FUD','Страх, неопределённость и сомнения: слухи и паника, из-за которых продают.'],['HODL','Держать монету долго, не обращая внимания на колебания.'],['MA','Скользящая средняя: средняя цена за последние N свечей.'],['PnL','Прибыль или убыток по сделке или портфелю.'],['Pump / Dump','Резкий рост и резкое падение цены, часто искусственные.'],['Seed-фраза','Набор из 12–24 слов для восстановления кошелька. Никому не показывать.'],['Take profit','Ордер, который фиксирует прибыль при достижении цены.'],['Stop loss','Ордер, который продаёт актив при падении до цены, чтобы ограничить убыток.'],['Блокчейн','Цепочка блоков с записями о переводах, общая для всех участников сети.'],['Волатильность','Насколько сильно и быстро меняется цена.'],['Винрейт','Доля прибыльных закрытых сделок среди всех прибыльных и убыточных.'],['Газ (комиссия сети)','Плата за проведение перевода или действия в блокчейне.'],['Диверсификация','Распределение денег между разными монетами, чтобы снизить риск.'],['Ликвидация','Принудительное закрытие позиции с плечом, когда не хватает залога.'],['Ликвидность','Насколько легко купить или продать актив без заметного изменения цены.'],['Лимитный ордер','Заявка купить не дороже или продать не дешевле заданной цены.'],['Лонг','Ставка на рост цены: купить, чтобы потом продать дороже.'],['Майнинг','Подтверждение транзакций и создание блоков с помощью вычислений (например, в сети Биткоина).'],['Маркет-мейкер','Участник, который постоянно выставляет заявки на покупку и продажу и создаёт ликвидность.'],['Объём','Сколько монет или денег было продано и куплено за период.'],['Ордер','Заявка на покупку или продажу.'],['Плечо','Торговля заёмными деньгами. Увеличивает и прибыль, и убыток. В CryptoX недоступно.'],['Поддержка','Уровень цены, от которого она не раз отскакивала вверх.'],['Приватный ключ','Секретный ключ, который даёт доступ к монетам. Хранить в тайне.'],['Просадка','Падение капитала от его максимума.'],['Проскальзывание','Разница между ожидаемой и реальной ценой из-за того, что ордер «съел» несколько строк стакана.'],['Рыночный ордер','Сделка сразу по лучшим доступным ценам.'],['Свеча','Фигура на графике: открытие, закрытие, максимум и минимум за период.'],['Скам','Мошеннический проект или схема, цель которой забрать деньги.'],['Сопротивление','Уровень цены, от которого она не раз отскакивала вниз.'],['Спред','Разница между лучшей ценой покупки и лучшей ценой продажи.'],['Стакан','Список всех заявок на покупку и продажу по ценам.'],['Стейблкоин','Монета, привязанная к стабильному активу, чаще всего к доллару (USDT, USDC).'],['Стейкинг','Блокировка монет в сети за вознаграждение.'],['Стоп-лимит','Ордер с двумя ценами: стоп (когда включиться) и лимит (по какой цене исполнять).'],['Таймфрейм','Период одной свечи на графике: 1 минута, 1 час, 1 день и так далее.'],['Тейкер','Тот, кто исполняет уже стоящие в стакане заявки, например рыночным ордером.'],['Токен','Цифровой актив, созданный на чужом блокчейне, например на Эфире.'],['Тренд','Общее направление движения цены.'],['Халвинг','Уменьшение вдвое награды майнерам в сети Биткоина примерно раз в четыре года.'],['Шорт','Ставка на падение цены. В CryptoX недоступна.'],['Капитализация','Цена одной монеты, умноженная на количество монет в обращении.'],['Кит','Крупный держатель монет, чьи сделки могут двигать рынок.'],['Комиссия','Плата бирже за сделку. В CryptoX 0,1%.']];
 let nId=0,alCoin='BTC',alOpen=false;
 const BELL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
 function shOpen(html){let s=$('sh');if(!s){s=document.createElement('div');s.id='sh';s.className='sh';s.onclick=e=>{if(e.target==s)shClose()};document.body.appendChild(s)}s.innerHTML='<div class="shc">'+html+'</div>';s.style.display='flex'}
@@ -309,15 +413,47 @@ function notifyAl(hits){let el=$('al');if(!el){el=document.createElement('div');
 const t=document.createElement('div');t.className='s';t.textContent='Ценовое уведомление';el.appendChild(t);
 hits.forEach(a=>{const d=document.createElement('div');d.className='alr';d.textContent=a.coin+': цена '+(a.dir=='u'?'поднялась до ':'опустилась до ')+pfs(a.price,a.coin)+' USDT';el.appendChild(d)});
 el.style.display='block';el.onclick=()=>{el.style.display='none'};clearTimeout(notifyAl.t);notifyAl.t=setTimeout(()=>{el.style.display='none'},12000);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}if(v=='t')draw()}
-function statsHtml(){const t=S.stats,inv=100+S.refills*50,wr=t.w+t.l>0?t.w/(t.w+t.l)*100:0;let h='<div style="margin-top:16px"><b>Статистика торговли</b></div><div class="card" style="margin-top:8px">';
-if(!t.n)return h+'<div class="s">Появится после первой закрытой сделки (продажи).</div></div>';
-const when=b=>b?'<b class="'+cl(b.pnl)+'">'+(b.pnl>=0?'+':'')+nf(b.pnl)+' USDT</b> <span class="s">'+b.coin+' · '+new Date(b.t).toLocaleDateString('ru-RU')+'</span>':'—';
-return h+'<div class="row"><div><div class="s">Винрейт</div><div class="big">'+nf(wr,1)+'%</div></div><div style="text-align:right"><div class="s">Закрытых сделок</div><div style="font-size:22px;font-weight:700">'+t.n+'</div></div></div>'+
-'<div class="li row" style="margin-top:8px"><span class="mut">Прибыльных / убыточных</span><b><span class="up">'+t.w+'</span> / <span class="dn">'+t.l+'</span></b></div>'+
-'<div class="li row"><span class="mut">Общая прибыль</span><b class="'+cl(t.sum)+'">'+(t.sum>=0?'+':'')+nf(t.sum)+' USDT</b></div>'+
-'<div class="li row"><span class="mut">Макс. просадка</span><b class="'+(t.mdd>0?'dn':'')+'">'+(t.mdd>0?'−':'')+nf(t.mdd)+' USDT ('+nf(t.mdd/(inv+t.peak)*100)+'%)</b></div>'+
-'<div class="li row"><span class="mut">Лучшая сделка</span><span style="text-align:right">'+when(t.best)+'</span></div>'+
-'<div class="li row" style="border:0"><span class="mut">Худшая сделка</span><span style="text-align:right">'+when(t.worst)+'</span></div><div class="s" style="margin-top:6px">Считаются закрытые сделки (продажи). Просадка — по накопленной прибыли.</div></div>'}
+let ac={a:null,gl:false},glq='';
+function acBack(){if(ac.a)ac.a=null;else ac.gl=false;draw();scrollTo(0,0)}
+function openArt(id){ac.a=id;ac.gl=false;draw();scrollTo(0,0)}
+function openGl(){ac.gl=true;ac.a=null;draw();scrollTo(0,0)}
+function glHtml(){const q=glq.trim().toLowerCase(),L=GLOSS.slice().sort((a,b)=>a[0].localeCompare(b[0],'ru')).filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q));
+return L.map(g=>'<div class="li"><b>'+g[0]+'</b><div class="mut" style="font-size:14px;margin-top:2px">'+g[1]+'</div></div>').join('')||'<div class="s li">Ничего не найдено</div>'}
+function academyHtml(){
+if(ac.a){const i=ARTS.findIndex(a=>a.id==ac.a),a=ARTS[i],nx=ARTS[i+1];return '<button class="bk" onclick="acBack()">‹ Академия</button><div class="art"><div class="s">'+a.sec+' · '+a.m+' мин</div><h2>'+a.t+'</h2>'+a.b+'</div>'+(nx?'<button class="ac" style="margin-top:8px" onclick="openArt(\''+nx.id+'\')">Дальше: '+nx.t+' ›</button>':'')}
+if(ac.gl)return '<button class="bk" onclick="acBack()">‹ Академия</button><h2 style="margin:4px 0 10px;font-size:26px">Словарь терминов</h2><input placeholder="Найти термин" maxlength="30" value="'+esc(glq)+'" oninput="glq=this.value;$(\'gl\').innerHTML=glHtml()"><div id="gl" class="card" style="padding:0 14px;margin-top:10px">'+glHtml()+'</div>';
+let h='<div class="card"><b style="font-size:17px">Академия CryptoX</b><div class="mut" style="font-size:14px;margin:4px 0 12px">Короткие статьи на простом языке: '+ARTS.length+' материалов и словарь из '+GLOSS.length+' терминов. Материалы учебные и не являются финансовой рекомендацией.</div><button class="ac" onclick="openArt(\'p1\')">Начать: первая сделка за 5 шагов</button></div>';
+h+='<div class="card" style="padding:0 16px" onclick="openGl()"><div class="li row"><div><b>Словарь терминов</b><div class="s">'+GLOSS.length+' понятий с простыми объяснениями</div></div><span class="mut">›</span></div></div>';
+[...new Set(ARTS.map(a=>a.sec))].forEach(s=>{h+='<div style="margin:16px 0 6px"><b>'+s+'</b></div><div class="card" style="padding:0 16px">'+ARTS.filter(a=>a.sec==s).map(a=>'<div class="li row" onclick="openArt(\''+a.id+'\')"><div style="min-width:0"><b>'+a.t+'</b><div class="s">'+a.d+'</div></div><span class="mut" style="white-space:nowrap">'+a.m+' мин ›</span></div>').join('')+'</div>'});
+return h}
+const span=ms=>{const m=Math.floor(ms/6e4),h=Math.floor(m/60),d=Math.floor(h/24);return d>0?d+' дн. '+h%24+' ч':h>0?h+' ч '+m%60+' мин':Math.max(1,m)+' мин'};
+function eqChart(w){const L=S.eqh.slice();L.push([Date.now(),eq(),100+S.refills*50]);const H=170,pr=48,pw=w-pr;
+if(L.length<2)return '<div class="s" style="padding:60px 0;text-align:center">График появится после первых обновлений</div>';
+const t0=L[0][0],t1=Math.max(L[L.length-1][0],t0+1),ys=[];L.forEach(a=>{ys.push(a[1],a[2])});let mn=Math.min(...ys),mx=Math.max(...ys);const pad=(mx-mn)*.12||Math.max(1,mx*.01);mn-=pad;mx+=pad;
+const X=t=>(t-t0)/(t1-t0)*(pw-8)+4,Y=z=>10+(mx-z)/(mx-mn)*(H-38);
+let s='<svg width="'+w+'" height="'+H+'">';
+for(let i=0;i<4;i++){const z=mn+(mx-mn)*i/3;s+='<line x1="0" x2="'+pw+'" y1="'+Y(z)+'" y2="'+Y(z)+'" stroke="var(--ln)" stroke-width=".6"/><text x="'+(pw+4)+'" y="'+(Y(z)+4)+'" fill="var(--mut)" font-size="10">'+nf(z,mx-mn<10?2:0)+'</text>'}
+let d='';L.forEach((a,i)=>{d+=(i?'L':'M')+X(a[0])+','+Y(i?L[i-1][2]:a[2])+'L'+X(a[0])+','+Y(a[2])});
+s+='<path d="'+d+'" fill="none" stroke="var(--mut)" stroke-width="1.2" stroke-dasharray="4 3"/>';
+const la=L[L.length-1],col=la[1]>=la[2]?'var(--up)':'var(--dn)',pts=L.map(a=>X(a[0])+','+Y(a[1])).join(' ');
+s+='<polygon points="'+X(t0)+','+(H-28)+' '+pts+' '+X(t1)+','+(H-28)+'" fill="'+col+'" opacity=".13"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+X(la[0])+'" cy="'+Y(la[1])+'" r="3.5" fill="'+col+'"/>';
+const f=t=>{const e=new Date(t);return p2(e.getDate())+'.'+p2(e.getMonth()+1)+' '+p2(e.getHours())+':'+p2(e.getMinutes())};
+return s+'<text x="0" y="'+(H-8)+'" fill="var(--mut)" font-size="10">'+f(t0)+'</text><text x="'+pw+'" y="'+(H-8)+'" fill="var(--mut)" font-size="10" text-anchor="end">'+f(t1)+'</text></svg>'}
+function profileHtml(){const f=portfolio(),t=S.stats,sg=x=>(x>=0?'+':'−')+nf(Math.abs(x)),tot=f.e>0?f.e:1,fc=f.fav;
+const when=b=>b?'<b class="'+cl(b.pnl)+'">'+sg(b.pnl)+' USDT</b><div class="s">'+b.coin+' · '+new Date(b.t).toLocaleDateString('ru-RU')+'</div>':'<span class="mut">—</span>';
+const dot=c=>'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+c+';margin-right:7px"></span>';
+const R=(a,b,x)=>'<div class="li row"'+(x?' style="border:0"':'')+'><span class="mut">'+a+'</span><span style="text-align:right">'+b+'</span></div>';
+const seg=[[f.free,'var(--ac)'],[f.lk,'#ff9f0a'],[f.coins,'var(--up)']].map(a=>'<i style="width:'+Math.max(0,a[0]/tot*100).toFixed(2)+'%;background:'+a[1]+'"></i>').join('');
+return '<div class="card"><div class="row" style="justify-content:flex-start;gap:12px"><div class="ic" style="width:48px;height:48px;background:var(--ac)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><div style="min-width:0"><b style="font-size:18px">Мой профиль</b><div class="s">'+(S.t0?'Торгует '+span(f.since)+' · с '+new Date(S.t0).toLocaleDateString('ru-RU'):'Сделок ещё нет')+'</div></div></div></div>'+
+'<div class="card"><div class="s">Стоимость портфеля</div><div class="big">'+nf(f.e)+' <span style="font-size:16px">USDT</span></div><div class="s">≈ '+rub(f.e,0)+'</div><div class="row" style="margin-top:12px;align-items:flex-start"><div><div class="s">Общая прибыль</div><b class="'+cl(f.pn)+'" style="font-size:18px">'+sg(f.pn)+' USDT</b></div><div style="text-align:right"><div class="s">Доходность</div><b class="'+cl(f.ret)+'" style="font-size:18px">'+(f.ret>=0?'+':'−')+nf(Math.abs(f.ret))+'%</b></div></div>'+
+'<div class="bar">'+seg+'</div>'+R(dot('var(--ac)')+'Свободный баланс',nf(f.free)+' USDT')+R(dot('#ff9f0a')+'В ордерах (резерв)',nf(f.lk)+' USDT')+R(dot('var(--up)')+'В монетах',nf(f.coins)+' USDT',1)+'</div>'+
+'<div class="card"><b>Результаты</b>'+R('Сделок всего',f.total+' <span class="s">(покупок '+f.buys+' · продаж '+f.sells+')</span>')+R('Закрытых сделок',f.closed)+R('Винрейт',f.closed&&t.w+t.l?'<b>'+nf(f.wr,1)+'%</b> <span class="s">(<span class="up">'+t.w+'</span> / <span class="dn">'+t.l+'</span>)</span>':'<span class="mut">—</span>')+
+R('Реализованная прибыль','<b class="'+cl(t.sum)+'">'+sg(t.sum)+' USDT</b>')+R('Лучшая сделка',when(t.best))+R('Худшая сделка',when(t.worst))+
+R('Макс. просадка',t.n?'<b class="'+(t.mdd>0?'dn':'')+'">'+(t.mdd>0?'−':'')+nf(t.mdd)+' USDT</b> <span class="s">('+nf(t.mdd/(f.inv+t.peak)*100)+'%)</span>':'<span class="mut">—</span>')+
+R('Любимая монета',fc?'<b>'+fc.coin+'</b> <span class="s">'+fc.n+' сделок · объём '+nf(fc.v,0)+' USDT</span>':'<span class="mut">—</span>')+R('С первой сделки',S.t0?'<b>'+span(f.since)+'</b>':'<span class="mut">—</span>',1)+
+'<div class="s" style="margin-top:6px">Винрейт, лучшая и худшая сделки и просадка считаются по закрытым сделкам (продажам).</div></div>'+
+'<div class="card"><div class="row"><b>Капитал</b><span class="s"><span style="color:var(--up)">━</span> капитал &nbsp;<span>┅</span> вложено</span></div><div id="eqc" style="margin-top:8px"></div></div>'+
+'<div style="margin-top:4px"><b>Настройки</b></div><button style="width:100%;margin-top:8px" onclick="snowTog()">Снег: '+(S.snow?'вкл':'выкл')+'</button><button style="width:100%;margin-top:10px" onclick="resetAll()">Сбросить аккаунт</button>'}
 function journalHtml(){return '<div style="margin-top:16px"><b>Журнал сделок</b></div><div class="s" style="margin:4px 0 4px">Нажми «Заметка», чтобы записать причину входа, ожидания и результат.</div><div>'+histHtml(true)+'</div>'}
 function snowTog(){S.snow=!S.snow;save();draw()}
 function snowInit(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=document.createElement('canvas');cv.id='snow';document.body.appendChild(cv);const g=cv.getContext('2d');let W=0,H=0,F=[],last=performance.now(),lt=0,light=false;
@@ -328,8 +464,8 @@ if(t-lt>1500){lt=t;const th=document.documentElement.dataset.theme;light=th=='li
 g.clearRect(0,0,W,H);g.fillStyle=light?'rgb(110,135,170)':'rgb(255,255,255)';
 F.forEach(f=>{f.y+=f.v*dt;f.a+=f.s*dt;if(f.y>H+8)Object.assign(f,mk(false));g.globalAlpha=light?f.o*.9:f.o;g.beginPath();g.arc(f.x+Math.sin(f.a)*f.d,f.y,f.r,0,6.283);g.fill()})}
 size();addEventListener('resize',size);requestAnimationFrame(frame)}
-const TT={m:'Рынки',t:'Торговля',w:'Активы',l:'Учёба'};
-const NV=[['m','Рынки','<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],['t','Торговля','<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>'],['w','Активы','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/>'],['l','Учёба','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/>']];
+const TT={m:'Рынки',t:'Торговля',w:'Активы',a:'Академия',p:'Профиль'};
+const NV=[['m','Рынки','<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],['t','Торговля','<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>'],['w','Активы','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/>'],['a','Академия','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/>'],['p','Профиль','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>']];
 function navInit(){$('nav').innerHTML='<div class="cap" id="cap"></div>'+NV.map(t=>'<button data-k="'+t[0]+'" onclick="go(\''+t[0]+'\')"><svg viewBox="0 0 24 24">'+t[2]+'</svg><span>'+t[1]+'</span></button>').join('');
 let ly=0;addEventListener('scroll',()=>{const y=scrollY,nv=$('nav');if(y>ly+6&&y>80)nv.classList.add('min');else if(y<ly-6||y<20)nv.classList.remove('min');ly=y},{passive:true})}
 function navSet(){const nv=$('nav');nv.style.display='';const i=NV.findIndex(t=>t[0]==v);$('cap').style.transform='translateX('+i*100+'%)';[...nv.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.k==v))}
@@ -346,14 +482,14 @@ h+='<div class="row"><select class="pair" onchange="pick(this.value)">'+C.map(k=
 (ot=='market'?'<div class="fl"><input value="Рыночная цена" disabled></div>':'<div class="fl"><button onclick="stp(-1)">−</button><input id="pr" type="number" inputmode="decimal" placeholder="Цена" value="'+fix(x.p,d)+'" oninput="onP()"><button onclick="stp(1)">+</button></div>')+
 '<div class="fl"><input id="am" type="number" inputmode="decimal" placeholder="Количество" oninput="onA()"><span>'+sel+'</span></div><div class="g4"><button onclick="pct(.25)">25%</button><button onclick="pct(.5)">50%</button><button onclick="pct(.75)">75%</button><button onclick="pct(1)">100%</button></div>'+
 '<div class="fl"><input id="to" type="number" inputmode="decimal" placeholder="Сумма" oninput="onT()"><span>USDT</span></div>'+
-'<div class="row s" style="margin-top:6px"><span>Доступно</span><span class="tx" id="av">'+availTxt()+'</span></div><div class="row s"><span>Комиссия</span><span class="tx">0,1%</span></div><button class="go '+(sb?'b':'s2')+'" onclick="submit()">'+(sb?'Купить ':'Продать ')+sel+'</button></div><div><div class="tf" style="margin:0 0 4px"><button class="'+(obt=='b'?'on':'')+'" onclick="obt=\'b\';upd()">Стакан</button><button class="'+(obt=='t'?'on':'')+'" onclick="obt=\'t\';upd()">Сделки</button></div><div id="ob">'+obHtml()+'</div></div></div>'+
+'<div class="row s" style="margin-top:6px"><span>Доступно</span><span class="tx" id="av">'+availTxt()+'</span></div><div class="row s"><span>Комиссия</span><span class="tx">0,1%</span></div><button class="go '+(sb?'b':'s2')+'" onclick="submit()">'+(sb?'Купить ':'Продать ')+sel+'</button></div><div><div class="tf" style="margin:0 0 4px"><button id="obB" class="'+(obt=='b'?'on':'')+'" onclick="setObt(\'b\')">Стакан</button><button id="obT" class="'+(obt=='t'?'on':'')+'" onclick="setObt(\'t\')">Сделки</button></div><div id="ob">'+obHtml()+'</div></div></div>'+
 '<div class="tb"><button id="oc" class="'+(tab=='o'?'on':'')+'" onclick="tab=\'o\';draw()">Ордера ('+od+')</button><button class="'+(tab=='h'?'on':'')+'" onclick="tab=\'h\';draw()">История</button></div><div class="s" style="padding:8px 0" onclick="onlyP=!onlyP;draw()">'+(onlyP?'☑':'☐')+' Только '+sel+'/USDT</div><div id="ol">'+(tab=='o'?ordersHtml():histHtml())+'</div>'}
 if(v=='w'){const e=eq(),inv=100+S.refills*50,pn=e-inv,rl=S.hist.reduce((a,x)=>a+(x.pnl||0),0),lk=lockU();
 h+='<div class="card"><div class="s">Оценочный баланс</div><div class="big">'+nf(e)+' <span style="font-size:16px">USDT</span></div><div class="s">≈ '+rub(e,0)+'</div><div class="'+cl(pn)+'" style="margin-top:6px">'+(pn>=0?'+':'')+nf(pn)+' USDT ('+pc(pn/inv*100)+')</div><div class="s" style="margin-top:4px">Реализованный PnL: <span class="'+cl(rl)+'">'+(rl>=0?'+':'')+nf(rl)+' USDT</span></div></div><button class="ac" onclick="dep()">Пополнить</button>'+
 '<div style="margin-top:14px"><b>Активы</b></div><div class="li row"><div class="ic" style="background:#26a17b">₮</div><div style="flex:1"><b>USDT</b><div class="s">В ордерах: '+nf(lk)+'</div></div><div style="text-align:right"><b>'+nf(S.cash)+'</b><div class="s">≈ '+rub(S.cash,0)+'</div></div></div>'+
-C.filter(c=>(S.hold[c[0]]||0)>0).map(c=>{const k=c[0],qn=S.hold[k],val=qn*P[k].p,p=val-S.cost[k];return '<div class="li row" onclick="pick(\''+k+'\')"><div class="ic" style="background:'+c[3]+'">'+k[0]+'</div><div style="flex:1"><b>'+k+'</b><div class="s">'+nf(qn,8)+'</div><div class="s">Ср. цена '+pfs(S.cost[k]/qn,k)+'</div></div><div style="text-align:right"><b>'+nf(val)+' USDT</b><div class="s '+cl(p)+'">'+(p>=0?'+':'')+nf(p)+' ('+pc(p/S.cost[k]*100)+')</div></div></div>'}).join('')+statsHtml()+journalHtml()}
-if(v=='l')h+=TIPS.map(t=>'<div class="li"><b>'+t[0]+'</b><div class="mut" style="font-size:14px;margin-top:3px">'+t[1]+'</div></div>').join('')+'<button style="width:100%;margin-top:14px" onclick="snowTog()">Снег: '+(S.snow?'вкл':'выкл')+'</button><button style="width:100%;margin-top:10px" onclick="resetAll()">Сбросить аккаунт</button>';
+C.filter(c=>(S.hold[c[0]]||0)>0).map(c=>{const k=c[0],qn=S.hold[k],val=qn*P[k].p,p=val-S.cost[k];return '<div class="li row" onclick="pick(\''+k+'\')"><div class="ic" style="background:'+c[3]+'">'+k[0]+'</div><div style="flex:1"><b>'+k+'</b><div class="s">'+nf(qn,8)+'</div><div class="s">Ср. цена '+pfs(S.cost[k]/qn,k)+'</div></div><div style="text-align:right"><b>'+nf(val)+' USDT</b><div class="s '+cl(p)+'">'+(p>=0?'+':'')+nf(p)+' ('+pc(p/S.cost[k]*100)+')</div></div></div>'}).join('')+journalHtml()}
+if(v=='a')h+=academyHtml();if(v=='p')h+=profileHtml();
 $('app').innerHTML=h;navSet();
-if(v=='t'){redraw();bindChart()}}
+if(v=='t'){redraw();bindChart()}if(v=='p'){const c=$('eqc');if(c)c.innerHTML=eqChart(c.clientWidth||340)}}
 navInit();snowInit();draw();setInterval(tick,2500);tick();
 </script></body></html>
