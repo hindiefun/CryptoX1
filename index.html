@@ -4,41 +4,50 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>CryptoX</title>
 <style>
-:root{--bg:#0b0e11;--card:#181a20;--in:#2b3139;--tx:#eaecef;--mut:#848e9c;--up:#0ecb81;--dn:#f6465d;--ac:#fcd535;--ln:#222730;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--card:#f5f5f5;--in:#eaecef;--tx:#1e2329;--mut:#707a8a;--ln:#eaecef;color-scheme:light}}
-:root[data-theme="light"]{--bg:#fff;--card:#f5f5f5;--in:#eaecef;--tx:#1e2329;--mut:#707a8a;--ln:#eaecef;color-scheme:light}
+:root{--bg:#000;--card:#1c1c1e;--in:#2c2c2e;--tx:#fff;--mut:#8e8e93;--up:#30d158;--dn:#ff453a;--ac:#0a84ff;--ln:#38383a;--glass:rgba(44,44,48,.52);--glassln:rgba(255,255,255,.2);--cap:rgba(255,255,255,.15);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f2f7;--card:#fff;--in:#f2f2f7;--tx:#000;--mut:#8a8a8e;--up:#34c759;--dn:#ff3b30;--ac:#007aff;--ln:#e5e5ea;--glass:rgba(255,255,255,.55);--glassln:rgba(255,255,255,.8);--cap:rgba(0,0,0,.07);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f2f2f7;--card:#fff;--in:#f2f2f7;--tx:#000;--mut:#8a8a8e;--up:#34c759;--dn:#ff3b30;--ac:#007aff;--ln:#e5e5ea;--glass:rgba(255,255,255,.55);--glassln:rgba(255,255,255,.8);--cap:rgba(0,0,0,.07);color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);overscroll-behavior:none}
-body{margin:0 auto;color:var(--tx);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:560px;padding:0 12px 84px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0 auto;color:var(--tx);font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;max-width:560px;padding:0 16px 120px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.top b{font-size:20px;color:var(--ac)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px}
+h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.4px}
+.st{background:var(--card);border-radius:14px;padding:6px 11px}
 .mut,.s{color:var(--mut);font-size:12px}.up{color:var(--up)}.dn{color:var(--dn)}.tx{color:var(--tx);font-size:13px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.li{padding:11px 0;border-bottom:1px solid var(--ln)}
-.pill{display:inline-block;min-width:76px;text-align:center;padding:8px 0;border-radius:4px;color:#fff;font-weight:600;font-size:14px}
+#lst{background:var(--card);border-radius:20px;padding:0 14px}
+.li{padding:12px 0;border-bottom:.5px solid var(--ln)}#lst .li:last-child{border:0}
+.pill{display:inline-block;min-width:76px;text-align:center;padding:8px 0;border-radius:9px;color:#fff;font-weight:600;font-size:14px}
 .pill.up{background:var(--up)}.pill.dn{background:var(--dn)}
-.ic{width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
-button{font:inherit;border:0;border-radius:4px;padding:8px 10px;background:var(--in);color:var(--tx)}
-.tf{display:flex;gap:2px;align-items:center;margin:8px 0;overflow-x:auto}.tf button{background:transparent;color:var(--mut);padding:6px 9px;font-size:13px;white-space:nowrap}.tf button.on{color:var(--ac)}
-.tb{border-bottom:1px solid var(--ln);margin-top:14px}.tb button{background:transparent;color:var(--mut);border-radius:0;padding:9px 12px 9px 0;font-weight:600}.tb button.on{color:var(--tx);box-shadow:inset 0 -2px var(--ac)}
-input,select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:4px;border:0;background:var(--in);color:var(--tx);margin:4px 0}
-select.pair{font-size:20px;font-weight:700;background:transparent;width:auto;padding:4px 0}
-.big{font-size:28px;font-weight:700}
-.sd{display:grid;grid-template-columns:1fr 1fr;margin-bottom:6px;background:var(--in);border-radius:4px}.sd button{padding:9px;font-weight:600;background:transparent;color:var(--mut)}
+.ic{width:34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+button{font:inherit;border:0;border-radius:12px;padding:9px 12px;background:var(--in);color:var(--tx)}
+.tf{display:flex;gap:2px;align-items:center;margin:10px 0;overflow-x:auto;background:var(--card);border-radius:12px;padding:3px}.tf button{background:transparent;color:var(--mut);padding:6px 5px;font-size:12.5px;white-space:nowrap;border-radius:9px}.tf button.on{color:var(--tx);background:var(--in);font-weight:600}
+.tb{margin-top:16px;display:flex}.tb button{background:transparent;color:var(--mut);border-radius:0;padding:9px 16px 9px 0;font-weight:600;font-size:16px}.tb button.on{color:var(--tx)}
+input,select{font:inherit;font-size:16px;width:100%;padding:11px;border-radius:12px;border:0;background:var(--in);color:var(--tx);margin:4px 0}
+select.pair{font-size:22px;font-weight:700;background:transparent;width:auto;padding:4px 0}
+.big{font-size:30px;font-weight:700;letter-spacing:-.3px}
+.sd{display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;background:var(--in);border-radius:12px;padding:3px}.sd button{padding:9px;font-weight:600;background:transparent;color:var(--mut);border-radius:9px}
 .sd .b.on{background:var(--up);color:#fff}.sd .s2.on{background:var(--dn);color:#fff}
-.fl{display:flex;align-items:center;background:var(--in);border-radius:4px;margin:4px 0}.fl input{margin:0;background:transparent;text-align:center;flex:1;min-width:0}.fl button{background:transparent;font-size:18px;padding:6px 12px}.fl span{color:var(--mut);font-size:12px;padding-right:10px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}.g4 button{padding:6px 0;font-size:12px;color:var(--mut)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.g5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-.go{width:100%;padding:12px;font-weight:700;color:#fff;margin-top:6px}.go.b{background:var(--up)}.go.s2{background:var(--dn)}.ac{background:var(--ac);color:#000;width:100%;font-weight:700;padding:12px}
-.cols{display:grid;grid-template-columns:57% 1fr;gap:12px;margin-top:8px}
-.ob{font-size:12px;padding:2px 0;font-variant-numeric:tabular-nums}.ob span:last-child{color:var(--tx)}.obm{font-size:17px;font-weight:700;padding:6px 0}
-.oc{padding:12px 0;border-bottom:1px solid var(--ln)}.tag{font-size:11px;padding:1px 5px;border-radius:3px;background:var(--in)}
-.card{background:var(--card);border-radius:8px;padding:14px;margin-bottom:12px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding:6px 0 calc(env(safe-area-inset-bottom,0px) + 6px);z-index:5}
-nav button{flex:1;background:transparent;color:var(--mut);font-size:12px;padding:8px}nav button.on{color:var(--ac)}
-#msg{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);text-align:center;z-index:9;pointer-events:none}
-#msg span{background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:4px}#msg span.e{background:var(--dn);color:#fff}
-#chart{width:100%;height:270px;touch-action:none;cursor:grab}
+.fl{display:flex;align-items:center;background:var(--in);border-radius:12px;margin:5px 0}.fl input{margin:0;background:transparent;text-align:center;flex:1;min-width:0}.fl button{background:transparent;font-size:20px;padding:6px 12px;color:var(--ac)}.fl span{color:var(--mut);font-size:12px;padding-right:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:7px 0}.g4 button{padding:7px 0;font-size:12px;color:var(--mut)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.go{width:100%;padding:14px;font-weight:600;font-size:16px;color:#fff;margin-top:8px;border-radius:14px}.go.b{background:var(--up)}.go.s2{background:var(--dn)}.ac{background:var(--ac);color:#fff;width:100%;font-weight:600;padding:14px;border-radius:14px}
+.cols{display:grid;grid-template-columns:57% 1fr;gap:12px;margin-top:10px;background:var(--card);border-radius:20px;padding:12px}
+.ob{font-size:12px;padding:2px 3px;border-radius:3px;font-variant-numeric:tabular-nums}.ob span:last-child{color:var(--tx)}.obm{font-size:17px;font-weight:700;padding:6px 0}
+.oc{padding:12px 0;border-bottom:.5px solid var(--ln)}.tag{font-size:11px;padding:2px 6px;border-radius:5px;background:var(--in)}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px}
+nav{position:fixed;left:14px;right:14px;max-width:532px;margin:0 auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:68px;border-radius:36px;padding:6px;display:flex;z-index:5;
+background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:.5px solid var(--glassln);
+box-shadow:0 10px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.07);transition:height .3s cubic-bezier(.3,1,.4,1)}
+nav.min{height:56px}nav.min span{display:none}
+.cap{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:30px;background:var(--cap);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 2px 9px rgba(255,255,255,.16);transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
+.cap::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(125deg,rgba(255,255,255,.75),rgba(110,170,255,.4) 28%,rgba(255,255,255,0) 50%,rgba(255,150,110,.4) 78%,rgba(255,255,255,.65));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.85}
+nav button{flex:1;position:relative;z-index:1;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;padding:0;border-radius:30px}
+nav button.on{color:var(--ac)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#msg{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;z-index:9;pointer-events:none}
+#msg span{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:.5px solid var(--glassln);color:var(--tx);padding:10px 18px;border-radius:22px;display:inline-block}#msg span.e{background:var(--dn);color:#fff}
+#chart{width:100%;height:270px;touch-action:none;cursor:grab;background:var(--card);border-radius:16px}
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav><div id="msg"></div>
 <script>
@@ -125,7 +134,7 @@ const o=JSON.parse(localStorage.getItem('cx1'));if(o&&isFinite(o.cash)){const s=
 Object.keys(o.hold||{}).forEach(k=>{if(MAP[k]&&o.hold[k]>0){s.hold[MAP[k]]=o.hold[k];s.cost[MAP[k]]=o.cost[k]||0}});
 s.hist=(o.hist||[]).filter(h=>MAP[h.id]).map(h=>({t:h.t,coin:MAP[h.id],side:h.s=='Покупка'?'b':'s',type:'market',price:h.p,qty:h.q,tot:h.u,fee:h.u*FEE,fa:'USDT',pnl:h.pnl}));return clean(s)}}catch(e){}return null}
 S=load()||S;
-let ready=false,kerr=false,sw=false,lastOk=0,pvi=0,src='',stale=false,dead=[],shown=false,v='m',sel='BTC',iv='15м',ct='c',side='b',ot='limit',flt='all',q='',vis=70,off=0,cur=null,tab='o',onlyP=true,K={},obt='b',busy=0,n=0;
+let ready=false,kerr=false,sw=false,probeAt=0,probeBo=5000,lastOk=0,pvi=0,src='',stale=false,dead=[],shown=false,v='m',sel='BTC',iv='15м',ct='c',side='b',ot='limit',flt='all',q='',vis=70,off=0,cur=null,tab='o',onlyP=true,K={},obt='b',busy=0,n=0;
 loadP();botInit();
 const ID={BTC:'bitcoin',ETH:'ethereum',BNB:'binancecoin',SOL:'solana',XRP:'ripple',DOGE:'dogecoin',ADA:'cardano',TON:'the-open-network'};
 const BN=['https://data-api.binance.vision','https://api.binance.com','https://api1.binance.com'];let bnb=0,lastErr='';
@@ -236,7 +245,7 @@ return L.map(h=>'<div class="oc"><div class="row"><div><b>'+h.coin+'/USDT</b> <s
 const availTxt=()=>side=='b'?nf(availU())+' USDT':nf(availC(sel),cc(sel)[5])+' '+sel;
 function upd(){if(!ready)return;if($('bn'))$('bn').innerHTML=banner();if(v=='m')$('lst').innerHTML=mkList();else if(v=='t'){const x=P[sel],d=cc(sel)[4];$('px').textContent=nf(x.p,d);$('px').className='big '+cl(x.ch);$('pr2').textContent='≈ '+rub(x.p)+'';$('chg').textContent=pc(x.ch);$('chg').className=cl(x.ch);$('hi').textContent=nf(x.hi,d);$('lo').textContent=nf(x.lo,d);$('vb').textContent=fv(x.vb||0);$('vq').textContent=fv(x.vq);redraw();$('ob').innerHTML=obHtml();$('av').textContent=availTxt();$('ol').innerHTML=tab=='o'?ordersHtml():histHtml();$('oc').textContent='Ордера ('+S.orders.filter(o=>!onlyP||o.coin==sel).length+')'}else if(v=='w')draw()}
 async function tick(){if(busy)return;busy=1;try{n++;
-if(!ready){if(n<=2||n%4==0)await pull(true)}else if(stale||n%PV[pvi].poll==0)await pull(false);
+if(!ready){if(n<=2||n%4==0)await pull(true)}else if(stale){if(Date.now()>=probeAt){probeBo=(await pull(true))?5000:Math.min(probeBo*1.6,30000);probeAt=Date.now()+probeBo}}else if(n%PV[pvi].poll==0)await pull(false);
 if(n%24==1)rateTick();
 const was=stale,ttl=ready&&PV[pvi].poll>=4?40000:20000;FRESH=ready&&Date.now()-lastOk<ttl;stale=ready&&!FRESH;
 if(ready){if(!av(iv)){iv='1ч';off=0;vis=70;sw=true}
@@ -248,11 +257,16 @@ if(ready&&!shown){shown=true;draw();loadK()}else if(!ready&&n==3)draw();
 if(sw){sw=false;if(v=='t')draw();loadK(true)}
 upd()}catch(e){}busy=0}
 const TIPS=[['Свечи','Каждая свеча — период времени. Тело: цена открытия и закрытия, линии: максимум и минимум. Зелёная — цена выросла, красная — упала. Столбики внизу — объём торгов.'],['MA (скользящая средняя)','Линии на графике: средняя цена за последние 7, 25 и 99 свечей. Помогают увидеть тренд.'],['Рыночный ордер','Сделка сразу по текущей цене.'],['Лимитный ордер','Купить не дороже или продать не дешевле заданной цены. Сумма резервируется, пока ордер не исполнен или не отменён.'],['Стоп-лимит','Две цены: стоп (когда сработать) и лимит (по какой цене выставить ордер). Продажа: срабатывает при падении до стопа. Покупка: при росте до стопа.'],['Комиссия','0,1% с каждой сделки: при покупке удерживается в монете, при продаже в USDT.'],['Средняя цена','Сколько в среднем ты заплатил за одну монету, с учётом комиссии.'],['PnL','Прибыль или убыток: текущая стоимость минус вложенное.'],['Стакан','Заявки других трейдеров: красные на продажу, зелёные на покупку.'],['FOMO','Страх упустить рост: покупка на пике из-за ажиотажа. Частая ошибка новичков.']];
-function draw(){let h='<div class="top"><b>CryptoX</b><span class="s" onclick="info()">● '+(ready?(stale?'Нет связи':src):'Подключение…')+'</span></div><div id="bn">'+banner()+'</div>';
-if(!ready){h+='<div class="card">'+(n>=3?'Не удаётся получить цены ни от Binance, OKX, Bybit, ни от CoinGecko'+(lastErr?' ('+lastErr+')':'')+'. Проверь интернет или VPN: повтор каждые 10 секунд.':'Подключаемся к рынку…')+'</div>';$('app').innerHTML=h;$('nav').innerHTML='';return}
+const TT={m:'Рынки',t:'Торговля',w:'Активы',l:'Учёба'};
+const NV=[['m','Рынки','<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],['t','Торговля','<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>'],['w','Активы','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/>'],['l','Учёба','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/>']];
+function navInit(){$('nav').innerHTML='<div class="cap" id="cap"></div>'+NV.map(t=>'<button data-k="'+t[0]+'" onclick="go(\''+t[0]+'\')"><svg viewBox="0 0 24 24">'+t[2]+'</svg><span>'+t[1]+'</span></button>').join('');
+let ly=0;addEventListener('scroll',()=>{const y=scrollY,nv=$('nav');if(y>ly+6&&y>80)nv.classList.add('min');else if(y<ly-6||y<20)nv.classList.remove('min');ly=y},{passive:true})}
+function navSet(){const nv=$('nav');nv.style.display='';const i=NV.findIndex(t=>t[0]==v);$('cap').style.transform='translateX('+i*100+'%)';[...nv.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.k==v))}
+function draw(){let h='<div class="top"><h1>'+(ready?TT[v]:'CryptoX')+'</h1><span class="s st" onclick="info()">● '+(ready?(stale?'Нет связи':src):'Подключение…')+'</span></div><div id="bn">'+banner()+'</div>';
+if(!ready){h+='<div class="card">'+(n>=3?'Не удаётся получить цены ни от Binance, OKX, Bybit, ни от CoinGecko'+(lastErr?' ('+lastErr+')':'')+'. Проверь интернет или VPN: повтор каждые 10 секунд.':'Подключаемся к рынку…')+'</div>';$('app').innerHTML=h;$('nav').style.display='none';return}
 if(v=='m'){h+='<input placeholder="Поиск монеты" value="'+esc(q)+'" maxlength="20" oninput="q=this.value;$(\'lst\').innerHTML=mkList()"><div class="tf">'+[['fav','★'],['all','Все'],['up','Рост'],['dn','Падение'],['vol','Объём']].map(t=>'<button class="'+(flt==t[0]?'on':'')+'" onclick="flt=\''+t[0]+'\';draw()">'+t[1]+'</button>').join('')+'</div><div class="row s li" style="padding:6px 0"><span style="flex:2">Пара / Объём</span><span style="flex:1;text-align:right">Цена</span><span style="min-width:76px;text-align:center">24ч</span></div><div id="lst">'+mkList()+'</div>'}
 if(v=='t'){const x=P[sel],c=cc(sel),d=c[4],sb=side=='b',od=S.orders.filter(o=>!onlyP||o.coin==sel).length;
-h+='<div class="row"><select class="pair" onchange="pick(this.value)">'+C.map(k=>'<option value="'+k[0]+'"'+(k[0]==sel?' selected':'')+'>'+k[0]+'/USDT ▾</option>').join('')+'</select><span><span id="chg" class="'+cl(x.ch)+'">'+pc(x.ch)+'</span> <span style="font-size:22px;color:var(--ac)" onclick="fav(\''+sel+'\')">'+(S.fav.includes(sel)?'★':'☆')+'</span></span></div>'+
+h+='<div class="row"><select class="pair" onchange="pick(this.value)">'+C.map(k=>'<option value="'+k[0]+'"'+(k[0]==sel?' selected':'')+'>'+k[0]+'/USDT</option>').join('')+'</select><span><span id="chg" class="'+cl(x.ch)+'">'+pc(x.ch)+'</span> <span style="font-size:22px;color:var(--ac)" onclick="fav(\''+sel+'\')">'+(S.fav.includes(sel)?'★':'☆')+'</span></span></div>'+
 '<div class="row" style="align-items:flex-start"><div><div class="big '+cl(x.ch)+'" id="px">'+nf(x.p,d)+'</div><div class="s" id="pr2">≈ '+rub(x.p)+'</div></div><div class="s" style="text-align:right;line-height:1.6">Макс 24ч <span class="tx" id="hi">'+nf(x.hi,d)+'</span><br>Мин 24ч <span class="tx" id="lo">'+nf(x.lo,d)+'</span><br>Объём <span class="tx" id="vb">'+fv(x.vb||0)+'</span> '+sel+' · <span class="tx" id="vq">'+fv(x.vq)+'</span></div></div>'+
 '<div class="tf">'+Object.keys(IV).filter(av).map(i=>'<button class="'+(iv==i?'on':'')+'" onclick="setIv(\''+i+'\')">'+i+'</button>').join('')+'<span style="flex:1"></span><button class="'+(ct=='c'?'on':'')+'" onclick="ct=\'c\';redraw();draw()">Свечи</button><button class="'+(ct=='l'?'on':'')+'" onclick="ct=\'l\';redraw();draw()">Линия</button><button onclick="zoomAt($(\'chart\').clientWidth-52,.8);redraw()">＋</button><button onclick="zoomAt($(\'chart\').clientWidth-52,1.25);redraw()">－</button><button onclick="off=0;vis=70;cur=null;redraw()">⟲</button></div><div id="chart"></div>'+
 '<div class="cols"><div><div class="sd"><button class="b '+(sb?'on':'')+'" onclick="setSide(\'b\')">Купить</button><button class="s2 '+(!sb?'on':'')+'" onclick="setSide(\'s\')">Продать</button></div>'+
@@ -268,7 +282,7 @@ h+='<div class="card"><div class="s">Оценочный баланс</div><div c
 '<div style="margin-top:14px"><b>Активы</b></div><div class="li row"><div class="ic" style="background:#26a17b">₮</div><div style="flex:1"><b>USDT</b><div class="s">В ордерах: '+nf(lk)+'</div></div><div style="text-align:right"><b>'+nf(S.cash)+'</b><div class="s">≈ '+rub(S.cash,0)+'</div></div></div>'+
 C.filter(c=>(S.hold[c[0]]||0)>0).map(c=>{const k=c[0],qn=S.hold[k],val=qn*P[k].p,p=val-S.cost[k];return '<div class="li row" onclick="pick(\''+k+'\')"><div class="ic" style="background:'+c[3]+'">'+k[0]+'</div><div style="flex:1"><b>'+k+'</b><div class="s">'+nf(qn,8)+'</div><div class="s">Ср. цена '+pfs(S.cost[k]/qn,k)+'</div></div><div style="text-align:right"><b>'+nf(val)+' USDT</b><div class="s '+cl(p)+'">'+(p>=0?'+':'')+nf(p)+' ('+pc(p/S.cost[k]*100)+')</div></div></div>'}).join('')}
 if(v=='l')h+=TIPS.map(t=>'<div class="li"><b>'+t[0]+'</b><div class="mut" style="font-size:14px;margin-top:3px">'+t[1]+'</div></div>').join('')+'<button style="width:100%;margin-top:14px" onclick="resetAll()">Сбросить аккаунт</button>';
-$('app').innerHTML=h;$('nav').innerHTML=[['m','Рынки'],['t','Торговля'],['w','Активы'],['l','Учёба']].map(t=>'<button class="'+(v==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>').join('');
+$('app').innerHTML=h;navSet();
 if(v=='t'){redraw();bindChart()}}
-draw();setInterval(tick,2500);tick();
+navInit();draw();setInterval(tick,2500);tick();
 </script></body></html>
