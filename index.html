@@ -70,6 +70,29 @@ nav button{min-width:0;font-size:10.5px}
 .ex td{padding:5px 4px;font-size:15px}
 .tip{border-left:3px solid var(--ac);padding:4px 12px;margin:14px 0;color:var(--mut);font-size:15px;line-height:1.45}
 .bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--in);margin:14px 0 4px}.bar i{display:block;height:100%}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeo{to{opacity:0}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheeto{to{transform:translateY(40%)}}
+@keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gu{0%{text-shadow:0 0 14px var(--up)}100%{text-shadow:0 0 0 transparent}}
+@keyframes gd{0%{text-shadow:0 0 14px var(--dn)}100%{text-shadow:0 0 0 transparent}}
+@keyframes nw{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#app.enter{animation:enter .3s cubic-bezier(.2,.8,.2,1)}
+button{transition:transform .12s ease,opacity .12s ease,background-color .2s ease}
+button:active{transform:scale(.96);opacity:.8}
+nav button:active{transform:none;opacity:.7}
+.li[onclick],.card[onclick]{transition:opacity .15s ease}.li[onclick]:active,.card[onclick]:active{opacity:.55}
+nav svg{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}nav button.on svg{transform:scale(1.1)}
+.gu{animation:gu .8s ease-out}.gd{animation:gd .8s ease-out}
+.ob.nw{animation:nw .35s ease-out}
+.sh.in{animation:fade .2s ease-out}.sh.in .shc{animation:sheet .34s cubic-bezier(.2,.9,.3,1)}
+.sh.out{animation:fadeo .19s ease-in forwards}.sh.out .shc{animation:sheeto .19s ease-in forwards}
+#al.a{animation:drop .38s cubic-bezier(.2,.9,.3,1)}
+#msg span{animation:pop .26s cubic-bezier(.2,.9,.3,1);transition:opacity .25s ease,transform .25s ease}#msg span.o{opacity:0;transform:translateY(6px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav><div id="msg"></div>
 <script>
@@ -265,7 +288,7 @@ else{const dx=e.clientX-p.x;off+=dx/((el.clientWidth-52)/vis);p.x=e.clientX;move
 const up=e=>{const was=Object.keys(pts).length;if(!pts[e.pointerId])return;delete pts[e.pointerId];lastd=null;
 if(was==1&&moved<6&&ks().length>1){const V=view(),i=V.s+Math.floor((e.clientX-el.getBoundingClientRect().left)/((el.clientWidth-52)/V.n));cur=cur===i?null:i;redraw()}};
 el.onpointerup=up;el.onpointercancel=up;el.onwheel=e=>{e.preventDefault();zoomAt(e.clientX-el.getBoundingClientRect().left,e.deltaY>0?1.1:.9);redraw()}}
-function msg(t,e){const s=document.createElement('span');if(e)s.className='e';s.textContent=t;const m=$('msg');m.textContent='';m.appendChild(s);clearTimeout(msg.t);msg.t=setTimeout(()=>{m.textContent=''},2600)}
+function msg(t,e){const s=document.createElement('span');if(e)s.className='e';s.textContent=t;const m=$('msg');m.textContent='';m.appendChild(s);clearTimeout(msg.t);clearTimeout(msg.o);msg.o=setTimeout(()=>s.classList.add('o'),2350);msg.t=setTimeout(()=>{m.textContent=''},2600)}
 const curP=()=>{if(ot!='market')return g('pr');const B=book(sel),l=side=='b'?B.a[0]:B.b[0];return l?l.p:P[sel].p};
 function onP(){if(g('am')>0)$('to').value=fix(g('am')*curP(),2)}
 function onA(){$('to').value=g('am')>0?fix(g('am')*curP(),2):''}
@@ -276,14 +299,14 @@ function submit(){const r=place({coin:sel,side,type:ot,qty:flq(g('am')),price:ot
 function cnl(id){cancel(id);msg('Ордер отменён');draw()}
 function setSide(s){side=s;draw()}function setOt(t){ot=t;draw()}
 function dep(){msg(deposit()?'Баланс пополнен на 50 USDT':'Пополнение доступно, когда USDT почти закончились',!1);draw()}
-function pick(s){sel=s;v='t';off=0;cur=null;draw();loadK();scrollTo(0,0)}
+function pick(s){sel=s;v='t';off=0;cur=null;draw();loadK();scrollTo(0,0);enter()}
 function setIv(i){iv=i;off=0;vis=70;draw();loadK()}
-function go(x){const ch=v!=x;v=x;draw();if(ch)scrollTo(0,0)}
+function go(x){const ch=v!=x;v=x;if(x=='p'&&ch)eqAnim=true;draw();if(ch){scrollTo(0,0);enter()}}
 function resetAll(){if(!window._r){window._r=1;msg('Нажми ещё раз для сброса аккаунта');setTimeout(()=>window._r=0,3000)}else{S=Object.assign(newS(),{rate:S.rate,rateT:S.rateT,snow:S.snow});save();window._r=0;msg('Аккаунт сброшен');draw()}}
 function mkList(){const L=C.filter(c=>(flt=='all'||flt=='vol'||(flt=='fav'?S.fav.includes(c[0]):flt=='up'?P[c[0]].ch>=0:P[c[0]].ch<0))&&(c[0]+c[1]).toLowerCase().includes(q.toLowerCase()));if(flt=='vol')L.sort((a,b)=>P[b[0]].vq-P[a[0]].vq);
-return L.map(c=>{const x=P[c[0]];return '<div class="li row" onclick="pick(\''+c[0]+'\')"><div class="ic" style="background:'+c[3]+'">'+c[0][0]+'</div><div style="flex:1"><b style="font-size:16px">'+c[0]+'</b><span class="mut">/USDT</span><div class="s">Объём '+fv(x.vq)+'</div></div><div style="text-align:right;flex:1"><b style="font-size:15px">'+pfs(x.p,c[0])+'</b><div class="s">≈ '+rub(x.p)+'</div></div><span class="pill '+cl(x.ch)+'">'+pc(x.ch)+'</span></div>'}).join('')||'<div class="mut li">Ничего не найдено</div>'}
+return L.map(c=>{const x=P[c[0]],lp=LP[c[0]],fc=lp&&x.p>lp?'gu':lp&&x.p<lp?'gd':'';LP[c[0]]=x.p;return '<div class="li row" onclick="pick(\''+c[0]+'\')"><div class="ic" style="background:'+c[3]+'">'+c[0][0]+'</div><div style="flex:1"><b style="font-size:16px">'+c[0]+'</b><span class="mut">/USDT</span><div class="s">Объём '+fv(x.vq)+'</div></div><div style="text-align:right;flex:1"><b class="'+fc+'" style="font-size:15px">'+pfs(x.p,c[0])+'</b><div class="s">≈ '+rub(x.p)+'</div></div><span class="pill '+cl(x.ch)+'">'+pc(x.ch)+'</span></div>'}).join('')||'<div class="mut li">Ничего не найдено</div>'}
 function obHtml(){const x=P[sel],d=cc(sel)[4],qd=Math.min(cc(sel)[5]+2,5),t2=t=>{const e=new Date(t);return p2(e.getHours())+':'+p2(e.getMinutes())+':'+p2(e.getSeconds())};
-if(obt=='t'){const L=(TR[sel]||[]).slice(0,16);return '<div class="ob t s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span><span>Время</span></div>'+(L.map(t=>'<div class="ob t"><span class="'+(t.s=='b'?'up':'dn')+'">'+nf(t.p,d)+'</span><span>'+nf(t.q,qd)+'</span><span class="mut">'+t2(t.t)+'</span></div>').join('')||'<div class="s">Сделок пока нет</div>')}
+if(obt=='t'){const L=(TR[sel]||[]).slice(0,16),nw0=L.length?L[0].t:0,seen=TS[sel]===undefined?nw0:TS[sel];TS[sel]=nw0;return '<div class="ob t s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span><span>Время</span></div>'+(L.map(t=>'<div class="ob t'+(t.t>seen?' nw':'')+'"><span class="'+(t.s=='b'?'up':'dn')+'">'+nf(t.p,d)+'</span><span>'+nf(t.q,qd)+'</span><span class="mut">'+t2(t.t)+'</span></div>').join('')||'<div class="s">Сделок пока нет</div>')}
 const B=book(sel),A=B.a.slice(0,8),D=B.b.slice(0,8),mx=Math.max(...A.map(l=>l.q),...D.map(l=>l.q),1e-9);
 const row=(l,c)=>{const w=Math.round(l.q/mx*100),col=c=='dn'?'246,70,93':'14,203,129';return '<div class="ob" style="background:linear-gradient(to left,rgba('+col+',.18) '+w+'%,transparent '+w+'%)" onclick="fillPr('+l.p+')"><span class="'+c+'">'+nf(l.p,d)+'</span><span>'+nf(l.q,qd)+'</span></div>'};
 return '<div class="ob s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span></div>'+A.slice().reverse().map(l=>row(l,'dn')).join('')+'<div class="obm '+cl(x.ch)+'">'+nf(x.p,d)+'</div><div class="s" style="margin-bottom:4px">≈ '+rub(x.p,0)+'</div>'+D.map(l=>row(l,'up')).join('')}
@@ -296,7 +319,7 @@ return L.map(o=>'<div class="oc"><div class="row"><div><b>'+o.coin+'/USDT</b> <s
 function histHtml(all){const L=S.hist.filter(h=>all||!onlyP||h.coin==sel).slice(0,30);
 return L.map(h=>'<div class="oc"><div class="row"><div><b>'+h.coin+'/USDT</b> <span class="tag '+(h.side=='b'?'up':'dn')+'">'+TN[h.type]+' · '+(h.side=='b'?'Покупка':'Продажа')+'</span><div class="s">'+new Date(h.t).toLocaleString('ru-RU')+'</div></div><button style="padding:6px 11px;font-size:12px" onclick="openNote('+h.id+')">'+(h.note?'Заметка ✎':'+ Заметка')+'</button></div><div class="g3 s"><div>Цена<br><span class="tx">'+pfs(h.price,h.coin)+'</span></div><div>Кол-во<br><span class="tx">'+nf(h.qty,cc(h.coin)[5])+'</span></div><div>Сумма<br><span class="tx">'+nf(h.tot)+'</span></div></div><div class="s" style="margin-top:4px">Комиссия: '+(h.fa=='USDT'?nf(h.fee,4):nf(h.fee,8))+' '+h.fa+(h.pnl!==undefined?' · PnL: <span class="'+cl(h.pnl)+'">'+(h.pnl>=0?'+':'')+nf(h.pnl)+' USDT</span>':'')+'</div>'+noteHtml(h)+'</div>').join('')||'<div class="s li">История пуста</div>'}
 const availTxt=()=>side=='b'?nf(availU())+' USDT':nf(availC(sel),cc(sel)[5])+' '+sel;
-function upd(){if(!ready)return;if($('bn'))$('bn').innerHTML=banner();if(v=='m')$('lst').innerHTML=mkList();else if(v=='t'){const x=P[sel],d=cc(sel)[4];$('px').textContent=nf(x.p,d);$('px').className='big '+cl(x.ch);$('pr2').textContent='≈ '+rub(x.p)+'';$('chg').textContent=pc(x.ch);$('chg').className=cl(x.ch);$('hi').textContent=nf(x.hi,d);$('lo').textContent=nf(x.lo,d);$('vb').textContent=fv(x.vb||0);$('vq').textContent=fv(x.vq);redraw();$('ob').innerHTML=obHtml();$('av').textContent=availTxt();$('ol').innerHTML=tab=='o'?ordersHtml():histHtml();$('oc').textContent='Ордера ('+S.orders.filter(o=>!onlyP||o.coin==sel).length+')'}else if(v=='w'||v=='p')draw()}
+function upd(){if(!ready)return;if($('bn'))$('bn').innerHTML=banner();if(v=='m')$('lst').innerHTML=mkList();else if(v=='t'){const x=P[sel],d=cc(sel)[4];{const pe=$('px'),op=+pe.dataset.p;pe.textContent=nf(x.p,d);pe.className='big '+cl(x.ch);if(op&&op!=x.p){void pe.offsetWidth;pe.classList.add(x.p>op?'gu':'gd')}pe.dataset.p=x.p}$('pr2').textContent='≈ '+rub(x.p)+'';$('chg').textContent=pc(x.ch);$('chg').className=cl(x.ch);$('hi').textContent=nf(x.hi,d);$('lo').textContent=nf(x.lo,d);$('vb').textContent=fv(x.vb||0);$('vq').textContent=fv(x.vq);redraw();$('ob').innerHTML=obHtml();$('av').textContent=availTxt();$('ol').innerHTML=tab=='o'?ordersHtml():histHtml();$('oc').textContent='Ордера ('+S.orders.filter(o=>!onlyP||o.coin==sel).length+')'}else if(v=='w'||v=='p')draw()}
 async function tick(){if(busy)return;busy=1;try{n++;
 if(!ready){if(n<=2||n%4==0)await pull(true)}else if(stale){if(Date.now()>=probeAt){probeBo=(await pull(true))?5000:Math.min(probeBo*1.6,30000);probeAt=Date.now()+probeBo}}else if(n%PV[pvi].poll==0)await pull(false);
 if(n%24==1)rateTick();
@@ -306,7 +329,7 @@ botTick(n);tickK();
 if(FRESH&&(n%(PV[pvi].poll>1?20:6)==0||(ks().length<2&&n%4==0)))loadK(true);
 const f=match();if(f.length){msg('Исполнен ордер: '+f.map(o=>o.coin+' '+(o.side=='b'?'покупка':'продажа')).join(', '));if(v!='t')draw()}
 if(FRESH)snap(false);const al=checkAlerts();if(al.length){notifyAl(al);if(alOpen)alSheet()}if(was&&!stale)msg('Связь восстановлена');if(FRESH&&n%4==0)cacheP()}
-if(ready&&!shown){shown=true;draw();loadK()}else if(!ready&&n==3)draw();
+if(ready&&!shown){shown=true;draw();loadK();enter()}else if(!ready&&n==3)draw();
 if(sw){sw=false;if(v=='t')draw();loadK(true)}
 upd()}catch(e){}busy=0}
 const ARTS=[
@@ -391,8 +414,11 @@ const ARTS=[
 const GLOSS=[['Альткоин','Любая криптовалюта, кроме биткоина.'],['Ask (аск)','Цена, по которой продавцы готовы продать. В стакане красные строки.'],['Bid (бид)','Цена, по которой покупатели готовы купить. В стакане зелёные строки.'],['Bull / Bear','Бычий рынок — цены растут; медвежий — падают.'],['DCA (усреднение)','Покупка на равные суммы через равные промежутки времени, независимо от цены.'],['DEX','Децентрализованная биржа: работает в блокчейне, монеты остаются у тебя в кошельке.'],['FOMO','Страх упустить рост. Из-за него покупают на пике.'],['FUD','Страх, неопределённость и сомнения: слухи и паника, из-за которых продают.'],['HODL','Держать монету долго, не обращая внимания на колебания.'],['MA','Скользящая средняя: средняя цена за последние N свечей.'],['PnL','Прибыль или убыток по сделке или портфелю.'],['Pump / Dump','Резкий рост и резкое падение цены, часто искусственные.'],['Seed-фраза','Набор из 12–24 слов для восстановления кошелька. Никому не показывать.'],['Take profit','Ордер, который фиксирует прибыль при достижении цены.'],['Stop loss','Ордер, который продаёт актив при падении до цены, чтобы ограничить убыток.'],['Блокчейн','Цепочка блоков с записями о переводах, общая для всех участников сети.'],['Волатильность','Насколько сильно и быстро меняется цена.'],['Винрейт','Доля прибыльных закрытых сделок среди всех прибыльных и убыточных.'],['Газ (комиссия сети)','Плата за проведение перевода или действия в блокчейне.'],['Диверсификация','Распределение денег между разными монетами, чтобы снизить риск.'],['Ликвидация','Принудительное закрытие позиции с плечом, когда не хватает залога.'],['Ликвидность','Насколько легко купить или продать актив без заметного изменения цены.'],['Лимитный ордер','Заявка купить не дороже или продать не дешевле заданной цены.'],['Лонг','Ставка на рост цены: купить, чтобы потом продать дороже.'],['Майнинг','Подтверждение транзакций и создание блоков с помощью вычислений (например, в сети Биткоина).'],['Маркет-мейкер','Участник, который постоянно выставляет заявки на покупку и продажу и создаёт ликвидность.'],['Объём','Сколько монет или денег было продано и куплено за период.'],['Ордер','Заявка на покупку или продажу.'],['Плечо','Торговля заёмными деньгами. Увеличивает и прибыль, и убыток. В CryptoX недоступно.'],['Поддержка','Уровень цены, от которого она не раз отскакивала вверх.'],['Приватный ключ','Секретный ключ, который даёт доступ к монетам. Хранить в тайне.'],['Просадка','Падение капитала от его максимума.'],['Проскальзывание','Разница между ожидаемой и реальной ценой из-за того, что ордер «съел» несколько строк стакана.'],['Рыночный ордер','Сделка сразу по лучшим доступным ценам.'],['Свеча','Фигура на графике: открытие, закрытие, максимум и минимум за период.'],['Скам','Мошеннический проект или схема, цель которой забрать деньги.'],['Сопротивление','Уровень цены, от которого она не раз отскакивала вниз.'],['Спред','Разница между лучшей ценой покупки и лучшей ценой продажи.'],['Стакан','Список всех заявок на покупку и продажу по ценам.'],['Стейблкоин','Монета, привязанная к стабильному активу, чаще всего к доллару (USDT, USDC).'],['Стейкинг','Блокировка монет в сети за вознаграждение.'],['Стоп-лимит','Ордер с двумя ценами: стоп (когда включиться) и лимит (по какой цене исполнять).'],['Таймфрейм','Период одной свечи на графике: 1 минута, 1 час, 1 день и так далее.'],['Тейкер','Тот, кто исполняет уже стоящие в стакане заявки, например рыночным ордером.'],['Токен','Цифровой актив, созданный на чужом блокчейне, например на Эфире.'],['Тренд','Общее направление движения цены.'],['Халвинг','Уменьшение вдвое награды майнерам в сети Биткоина примерно раз в четыре года.'],['Шорт','Ставка на падение цены. В CryptoX недоступна.'],['Капитализация','Цена одной монеты, умноженная на количество монет в обращении.'],['Кит','Крупный держатель монет, чьи сделки могут двигать рынок.'],['Комиссия','Плата бирже за сделку. В CryptoX 0,1%.']];
 let nId=0,alCoin='BTC',alOpen=false;
 const BELL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
-function shOpen(html){let s=$('sh');if(!s){s=document.createElement('div');s.id='sh';s.className='sh';s.onclick=e=>{if(e.target==s)shClose()};document.body.appendChild(s)}s.innerHTML='<div class="shc">'+html+'</div>';s.style.display='flex'}
-function shClose(){const s=$('sh');if(s)s.style.display='none';alOpen=false}
+let shT=0;
+function shOpen(html){let s=$('sh');if(!s){s=document.createElement('div');s.id='sh';s.className='sh';s.onclick=e=>{if(e.target==s)shClose()};document.body.appendChild(s)}
+clearTimeout(shT);const was=s.style.display=='flex'&&!s.classList.contains('out');s.classList.remove('out');s.innerHTML='<div class="shc">'+html+'</div>';s.style.display='flex';
+if(!was){s.classList.remove('in');void s.offsetWidth;s.classList.add('in');shT=setTimeout(()=>s.classList.remove('in'),420)}}
+function shClose(){const s=$('sh');alOpen=false;if(!s||s.style.display!='flex')return;clearTimeout(shT);s.classList.remove('in');s.classList.add('out');shT=setTimeout(()=>{s.style.display='none';s.classList.remove('out')},190)}
 function lists(){if(v=='w')draw();else if(v=='t'&&tab=='h'&&$('ol'))$('ol').innerHTML=histHtml()}
 function noteHtml(h){const n=h.note;if(!n)return '';const row=(t,x)=>x?'<div><span class="mut">'+t+':</span> '+esc(x.length>160?x.slice(0,160)+'…':x)+'</div>':'';return '<div class="nt">'+row('Причина',n.r)+row('Ожидания',n.e)+row('Результат',n.o)+'</div>'}
 function openNote(id){const h=S.hist.find(x=>x.id==id);if(!h)return;nId=id;alOpen=false;const n=h.note||{};
@@ -412,11 +438,13 @@ function clrAl(){clearDone();alSheet()}
 function notifyAl(hits){let el=$('al');if(!el){el=document.createElement('div');el.id='al';document.body.appendChild(el)}el.textContent='';
 const t=document.createElement('div');t.className='s';t.textContent='Ценовое уведомление';el.appendChild(t);
 hits.forEach(a=>{const d=document.createElement('div');d.className='alr';d.textContent=a.coin+': цена '+(a.dir=='u'?'поднялась до ':'опустилась до ')+pfs(a.price,a.coin)+' USDT';el.appendChild(d)});
-el.style.display='block';el.onclick=()=>{el.style.display='none'};clearTimeout(notifyAl.t);notifyAl.t=setTimeout(()=>{el.style.display='none'},12000);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}if(v=='t')draw()}
-let ac={a:null,gl:false},glq='';
-function acBack(){if(ac.a)ac.a=null;else ac.gl=false;draw();scrollTo(0,0)}
-function openArt(id){ac.a=id;ac.gl=false;draw();scrollTo(0,0)}
-function openGl(){ac.gl=true;ac.a=null;draw();scrollTo(0,0)}
+el.style.display='block';el.classList.remove('a');void el.offsetWidth;el.classList.add('a');el.onclick=()=>{el.style.display='none'};clearTimeout(notifyAl.t);notifyAl.t=setTimeout(()=>{el.style.display='none'},12000);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}if(v=='t')draw()}
+let ac={a:null,gl:false},glq='',eqAnim=false;const LP={},TS={};
+function enter(){const a=$('app');a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter')}
+function drawIn(c){const pl=c.querySelector('polyline'),pg=c.querySelector('polygon');if(!pl)return;try{const L=pl.getTotalLength();pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L;if(pg)pg.style.opacity=0;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset .9s ease-out';pl.style.strokeDashoffset=0;if(pg){pg.style.transition='opacity .9s ease-out';pg.style.opacity=.13}}catch(e){}}
+function acBack(){if(ac.a)ac.a=null;else ac.gl=false;draw();scrollTo(0,0);enter()}
+function openArt(id){ac.a=id;ac.gl=false;draw();scrollTo(0,0);enter()}
+function openGl(){ac.gl=true;ac.a=null;draw();scrollTo(0,0);enter()}
 function glHtml(){const q=glq.trim().toLowerCase(),L=GLOSS.slice().sort((a,b)=>a[0].localeCompare(b[0],'ru')).filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q));
 return L.map(g=>'<div class="li"><b>'+g[0]+'</b><div class="mut" style="font-size:14px;margin-top:2px">'+g[1]+'</div></div>').join('')||'<div class="s li">Ничего не найдено</div>'}
 function academyHtml(){
@@ -490,6 +518,6 @@ h+='<div class="card"><div class="s">Оценочный баланс</div><div c
 C.filter(c=>(S.hold[c[0]]||0)>0).map(c=>{const k=c[0],qn=S.hold[k],val=qn*P[k].p,p=val-S.cost[k];return '<div class="li row" onclick="pick(\''+k+'\')"><div class="ic" style="background:'+c[3]+'">'+k[0]+'</div><div style="flex:1"><b>'+k+'</b><div class="s">'+nf(qn,8)+'</div><div class="s">Ср. цена '+pfs(S.cost[k]/qn,k)+'</div></div><div style="text-align:right"><b>'+nf(val)+' USDT</b><div class="s '+cl(p)+'">'+(p>=0?'+':'')+nf(p)+' ('+pc(p/S.cost[k]*100)+')</div></div></div>'}).join('')+journalHtml()}
 if(v=='a')h+=academyHtml();if(v=='p')h+=profileHtml();
 $('app').innerHTML=h;navSet();
-if(v=='t'){redraw();bindChart()}if(v=='p'){const c=$('eqc');if(c)c.innerHTML=eqChart(c.clientWidth||340)}}
+if(v=='t'){redraw();bindChart()}if(v=='p'){const c=$('eqc');if(c){const an=eqAnim;eqAnim=false;c.innerHTML=eqChart(c.clientWidth||340);if(an)drawIn(c)}}}
 navInit();snowInit();draw();setInterval(tick,2500);tick();
 </script></body></html>
